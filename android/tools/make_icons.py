@@ -28,6 +28,9 @@ def find_font():
 def main():
     font_path = find_font()
     for density, px in SIZES.items():
+        # The mipmap folders are not stored in the repo (they only hold
+        # generated files), so create them before saving into them.
+        os.makedirs(os.path.join(ROOT, f"mipmap-{density}"), exist_ok=True)
         # Square launcher icon: green rounded square, white euro sign.
         img = Image.new("RGBA", (px, px), (0, 0, 0, 0))
         draw = ImageDraw.Draw(img)
