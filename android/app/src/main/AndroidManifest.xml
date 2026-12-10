@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Budget Control for Android. No permissions are declared on purpose:
-     the app is a local web page bundled in the APK, entries are saved in
-     the WebView's local storage on the phone, and it needs no account,
-     no login and no permission prompts to open. -->
+<!-- Budget Control for Android. The only permission is INTERNET, a normal
+     system permission that is granted automatically at install and never
+     prompts the user: the app needs it to check for updates (version.json
+     on the live site) and to download a new APK when one is out. Entries
+     are saved in the WebView's local storage on the phone, and the app
+     needs no account, no login and no permission prompts to open. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
