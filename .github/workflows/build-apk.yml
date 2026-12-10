@@ -1,0 +1,68 @@
+name: Build Android APK
+
+# Builds the Budget Control APK from the same index.html that powers the
+# web app, and publishes it as a rolling "latest" release so anyone can
+# download it straight onto an Android phone — no login, no Play Store.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'android/**'
+      - '.github/workflows/build-apk.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v3
+
+      - name: Bundle the latest web app into the APK
+        run: |
+          mkdir -p android/app/src/main/assets/www
+          cp index.html android/app/src/main/assets/www/index.html
+
+      - name: Generate launcher icons
+        run: |
+          pip install --quiet pillow
+          python3 android/tools/make_icons.py
+
+      - name: Build debug APK
+        working-directory: android
+        run: gradle :app:assembleDebug --stacktrace
+
+      - name: Upload APK as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: budget-control-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Publish rolling release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Budget Control for Android (latest)
+          body: |
+            Budget Control as an Android app — the same app as the web version,
+            no login and no permissions needed to open it.
+
+            How to install: download `app-debug.apk` on your Android phone,
+            open it, and allow installing from your browser if Android asks.
+            Your entries are saved on your own phone.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
