@@ -44,18 +44,29 @@ jobs:
           pip install --quiet pillow
           python3 android/tools/make_icons.py
 
-      - name: Build debug APK
+      - name: Decode release keystore
+        run: |
+          echo "$KEYSTORE_BASE64" | base64 -d > android/app/release.keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+
+      - name: Build release APK
         working-directory: android
-        run: gradle :app:assembleDebug --stacktrace
+        run: gradle :app:assembleRelease --stacktrace
+        env:
+          KEYSTORE_FILE: release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
 
       - name: Rename APK to budget-app.apk
-        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/budget-app.apk
+        run: mv android/app/build/outputs/apk/release/app-release.apk android/app/build/outputs/apk/release/budget-app.apk
 
       - name: Upload APK as a build artifact
         uses: actions/upload-artifact@v4
         with:
           name: budget-control-apk
-          path: android/app/build/outputs/apk/debug/budget-app.apk
+          path: android/app/build/outputs/apk/release/budget-app.apk
 
       - name: Publish rolling release
         uses: softprops/action-gh-release@v2
@@ -69,4 +80,4 @@ jobs:
             How to install: download `budget-app.apk` on your Android phone,
             open it, and allow installing from your browser if Android asks.
             Your entries are saved on your own phone.
-          files: android/app/build/outputs/apk/debug/budget-app.apk
+          files: android/app/build/outputs/apk/release/budget-app.apk
