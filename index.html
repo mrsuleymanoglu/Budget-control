@@ -1065,7 +1065,7 @@ html[data-theme="rose"] {
       // App version. Bump this AND version.json (repo root) together on
       // every release, so the Android app can tell when an update is out.
       // Format: YYYY-MM-DD.N — the release date, then a counter for the day.
-      var APP_VERSION = "2026-12-10.4";
+      var APP_VERSION = "2026-12-10.5";
       var VERSION_URL = "https://mrsuleymanoglu.github.io/Budget-control/version.json";
       var APK_URL = "https://github.com/mrsuleymanoglu/Budget-control/releases/download/latest/budget-app.apk";
 
@@ -1134,9 +1134,16 @@ html[data-theme="rose"] {
       function setTheme(name) { if (THEMES.indexOf(name) === -1) return; state.theme = name; applyTheme(); saveState(); }
       function setLanguage(code) { if (LANGS.indexOf(code) === -1) return; state.language = code; applyLanguage(); saveState(); }
       function setAppearance(mode) { if (APPEARANCES.indexOf(mode) === -1) return; state.appearance = mode; applyAppearance(); saveState(); }
-      // Milestones are fixed for everyone: 100, 250, 500, 1000, 2500, 5000.
-      // People cannot add or remove milestones; they set their own savings target instead.
+      // Milestones are fixed per currency — people cannot add or remove them;
+      // they set their own savings target instead. Lira milestones are much
+      // bigger, because ₺5,000 is a small amount next to a Turkish salary.
       var DEFAULT_MILESTONES = [100, 250, 500, 1000, 2500, 5000];
+      var MILESTONES_BY_CURRENCY = {
+        TRY: [5000, 10000, 25000, 50000, 100000, 250000]
+      };
+      function milestonesFor() {
+        return (MILESTONES_BY_CURRENCY[state.currency] || DEFAULT_MILESTONES).slice();
+      }
       var state = {
         entries: [],      // {id, type:'in'|'out', amount, category, date, note}
         payments: [],     // {id, name, amount, date, repeat, category}
@@ -1261,7 +1268,10 @@ html[data-theme="rose"] {
       // ---------- milestone celebration ----------
       var celebrateTimer = null;
       function celebrate(amount) {
-        var tier = amount >= 2500 ? "big" : amount >= 500 ? "medium" : "small";
+        // Fireworks size follows the milestone's position in the current
+        // currency's list: first two small, middle two medium, last two big.
+        var idx = milestonesFor().indexOf(amount);
+        var tier = idx >= 4 ? "big" : idx >= 2 ? "medium" : "small";
         var count = tier === "big" ? 140 : tier === "medium" ? 80 : 40;
         var dur = tier === "big" ? 4500 : tier === "medium" ? 3200 : 2200;
         var box = $("celebrate"), fx = $("celebrateFx");
@@ -1602,9 +1612,9 @@ html[data-theme="rose"] {
         else if (total > 0) msg = t("savMsgGrow");
         $("savMotivate").textContent = msg;
 
-        // Milestones: same ones as the personal app — 100, 250, 500, 1000, 2500, 5000.
+        // Milestones for the current currency (lira ones are much bigger).
         var ms = $("msList");
-        var sortedMs = DEFAULT_MILESTONES.slice();
+        var sortedMs = milestonesFor();
         if (!sortedMs.length) {
           ms.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("msTitle")) + '</strong><p style="margin:0;">' + esc(t("msEmpty")) + '</p></div>';
         } else {
@@ -1791,7 +1801,7 @@ html[data-theme="rose"] {
         if (sign > 0) {
           var after = savingsTotal();
           var crossed = null;
-          DEFAULT_MILESTONES.forEach(function (m) { if (before < m && after >= m) crossed = m; });
+          milestonesFor().forEach(function (m) { if (before < m && after >= m) crossed = m; });
           if (crossed !== null) celebrate(crossed);
         }
       }
