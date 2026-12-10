@@ -25,6 +25,6 @@ The same app as an installable Android app — no login, no Play Store, and no p
 
 Download the latest APK from the **latest** release: https://github.com/mrsuleymanoglu/Budget-control/releases/tag/latest
 
-On your phone: download `app-debug.apk`, open it, and allow installing from your browser if Android asks. Your entries are saved on your own phone, exactly like the web version.
+On your phone: download `budget-app.apk`, open it, and allow installing from your browser if Android asks. Your entries are saved on your own phone, exactly like the web version.
 
 The Android wrapper lives in `android/` (a WebView showing the bundled `index.html`) and is built by `.github/workflows/build-apk.yml`.
