@@ -1106,11 +1106,11 @@ html[data-theme="rose"] {
       }
       var toastTimer = null;
       function toast(msg) {
-        var t = $("toast");
-        t.textContent = msg;
-        t.classList.add("show");
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2400);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
       }
 
       // ---------- pay cycle ----------
@@ -1579,8 +1579,8 @@ html[data-theme="rose"] {
 
       // ---------- delegated actions (mark paid / delete) ----------
       document.addEventListener("click", function (ev) {
-        var t = ev.target;
-        function attr(name) { return t.getAttribute && t.getAttribute(name); }
+        var el = ev.target;
+        function attr(name) { return el.getAttribute && el.getAttribute(name); }
         var delEntry = attr("data-del-entry"), editEntry = attr("data-edit-entry"), payPay = attr("data-pay-payment"), delPay = attr("data-del-payment");
         var payPlan = attr("data-pay-plan"), delPlan = attr("data-del-plan"), delSav = attr("data-del-saving");
         if (editEntry) {
@@ -1623,10 +1623,10 @@ html[data-theme="rose"] {
 
       // ---------- quick actions (Overview) ----------
       document.addEventListener("click", function (ev) {
-        var t = ev.target;
-        if (!t || !t.getAttribute) return;
-        var gotoTab = t.getAttribute("data-goto");
-        var gotoAdd = t.getAttribute("data-goto-add");
+        var el = ev.target;
+        if (!el || !el.getAttribute) return;
+        var gotoTab = el.getAttribute("data-goto");
+        var gotoAdd = el.getAttribute("data-goto-add");
         if (gotoAdd) { setEntryType(gotoAdd); showTab("add"); }
         else if (gotoTab) { showTab(gotoTab); }
       });
@@ -1718,8 +1718,8 @@ html[data-theme="rose"] {
       // ---------- init ----------
       fillOutCategories();
       if (state.goal > 0) $("gAmount").value = state.goal;
-      var t = todayStr();
-      ["eDate", "pDate", "iDate", "sDate"].forEach(function (id) { $(id).value = t; });
+      var today = todayStr();
+      ["eDate", "pDate", "iDate", "sDate"].forEach(function (id) { $(id).value = today; });
       setEntryType(state.entryType || "out");
       applyTheme();
       applyAppearance();
