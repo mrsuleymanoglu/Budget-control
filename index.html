@@ -385,17 +385,17 @@ html[data-theme="rose"] {
       .btn.danger-ghost { background: transparent; color: var(--red); padding: 8px 10px; min-height: 40px; width: auto; font-size: .88rem; }
 
       .item {
-        display: flex; align-items: center; gap: 12px;
+        display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
         padding: 12px 2px; border-bottom: 1px solid var(--line);
       }
       .item:last-child { border-bottom: none; }
-      .item .grow { flex: 1; min-width: 0; }
+      .item .grow { flex: 1 1 140px; min-width: 0; }
       .catbar .cname, .catbar .camt { min-width: 0; }
       nav.tabs button { min-width: 0; }
       .item .name { font-weight: 600; overflow-wrap: anywhere; }
       .item .meta { font-size: .83rem; color: var(--ink-soft); }
       .item .amt { font-weight: 600; white-space: nowrap; }
-      .item .actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+      .item .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-left: auto; flex: none; }
       .item .actions .amt { margin-right: 2px; }
       .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
       .dot.in { background: var(--in); }
@@ -1384,7 +1384,7 @@ html[data-theme="rose"] {
               t("planNext", { a: p.made + 1, b: p.total, date: fmtDate(nd) })) +
             " · " + esc(catLabel(p.category)) + '</div>' +
             '<div class="bar"><div style="width:' + pct + '%"></div></div>' +
-            '<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:8px;color:var(--ink-soft);"><span>' + esc(t("paidSoFar")) + ' <strong class="mono" style="color:var(--ink);">' +
+            '<div style="display:flex;justify-content:space-between;gap:10px;font-size:.88rem;margin-top:8px;color:var(--ink-soft);"><span>' + esc(t("paidSoFar")) + ' <strong class="mono" style="color:var(--ink);">' +
             esc(fmt(paidAmt)) + '</strong></span><span>' + esc(t("stillToPay")) + ' <strong class="mono" style="color:var(--ink);">' + esc(fmt(leftAmt)) + "</strong></span></div>" +
             actions + "</div>";
         }).join("");
