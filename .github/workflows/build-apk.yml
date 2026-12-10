@@ -48,11 +48,14 @@ jobs:
         working-directory: android
         run: gradle :app:assembleDebug --stacktrace
 
+      - name: Rename APK to budget-app.apk
+        run: mv android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/budget-app.apk
+
       - name: Upload APK as a build artifact
         uses: actions/upload-artifact@v4
         with:
           name: budget-control-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: android/app/build/outputs/apk/debug/budget-app.apk
 
       - name: Publish rolling release
         uses: softprops/action-gh-release@v2
@@ -63,7 +66,7 @@ jobs:
             Budget Control as an Android app — the same app as the web version,
             no login and no permissions needed to open it.
 
-            How to install: download `app-debug.apk` on your Android phone,
+            How to install: download `budget-app.apk` on your Android phone,
             open it, and allow installing from your browser if Android asks.
             Your entries are saved on your own phone.
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          files: android/app/build/outputs/apk/debug/budget-app.apk
