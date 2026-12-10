@@ -206,21 +206,45 @@
       nav.tabs {
         position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
         width: min(var(--content), 100%);
-        background: var(--nav-bg); backdrop-filter: blur(10px);
-        border-top: 1px solid var(--line);
+        /* Solid card, not see-through, so the tabs never blend into the page behind them. */
+        background: var(--surface);
+        border-top: 2px solid var(--accent);
+        box-shadow: 0 -10px 28px rgba(18,33,28,.16);
         display: grid; grid-template-columns: repeat(6, 1fr);
         padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
         z-index: 50;
       }
       nav.tabs button {
         border: none; background: transparent; cursor: pointer; font: inherit;
-        color: var(--ink-soft); font-size: .64rem; font-weight: 600; line-height: 1.2;
+        color: var(--tab, var(--ink-soft)); font-size: .68rem; font-weight: 700; line-height: 1.2;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
-        padding: 7px 2px 5px; min-height: 54px; border-radius: 12px; position: relative;
+        padding: 7px 2px 5px; min-height: 56px; border-radius: 14px; position: relative;
       }
-      nav.tabs button svg { width: 22px; height: 22px; display: block; }
-      nav.tabs button.active { color: var(--accent-strong); background: var(--accent-soft); }
-      @media (prefers-color-scheme: dark) { nav.tabs button.active { color: var(--accent); } }
+      nav.tabs button svg { width: 24px; height: 24px; display: block; stroke-width: 2.2; }
+      /* One clear colour per tab, so each one is easy to spot at a glance. */
+      nav.tabs button[data-tab="overview"] { --tab: #0e7a5b; }
+      nav.tabs button[data-tab="add"] { --tab: #0b7a5c; }
+      nav.tabs button[data-tab="activity"] { --tab: #2563eb; }
+      nav.tabs button[data-tab="payments"] { --tab: #b45309; }
+      nav.tabs button[data-tab="instalments"] { --tab: #7c3aed; }
+      nav.tabs button[data-tab="savings"] { --tab: #0e7490; }
+      /* The tab you're on is a solid pill in its own colour, white text. */
+      nav.tabs button.active { color: #fff; background: var(--tab); box-shadow: 0 4px 12px rgba(18,33,28,.22); }
+      /* Add is the main action: a solid green circle behind the plus. */
+      nav.tabs button[data-tab="add"] svg { background: var(--tab); color: #fff; border-radius: 50%; padding: 3px; width: 28px; height: 28px; }
+      nav.tabs button[data-tab="add"].active svg { background: rgba(255,255,255,.25); }
+      @media (prefers-color-scheme: dark) {
+        nav.tabs { box-shadow: 0 -10px 28px rgba(0,0,0,.5); }
+        nav.tabs button[data-tab="overview"] { --tab: #2fbf94; }
+        nav.tabs button[data-tab="add"] { --tab: #2fbf94; }
+        nav.tabs button[data-tab="activity"] { --tab: #60a5fa; }
+        nav.tabs button[data-tab="payments"] { --tab: #f0a83e; }
+        nav.tabs button[data-tab="instalments"] { --tab: #a78bfa; }
+        nav.tabs button[data-tab="savings"] { --tab: #38bdf8; }
+        nav.tabs button.active { color: #0b100e; }
+        nav.tabs button[data-tab="add"] svg { color: #0b100e; }
+        nav.tabs button[data-tab="add"].active svg { background: rgba(0,0,0,.2); }
+      }
       nav.tabs .pip {
         position: absolute; top: 2px; right: calc(50% - 21px);
         background: var(--amber); color: #fff; font-size: .62rem; font-weight: 800;
