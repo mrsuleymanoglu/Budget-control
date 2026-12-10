@@ -15,6 +15,16 @@ Open it, then on iPhone tap **Share > Add to Home Screen** to install it like an
 
 ## Use it
 
-Live site (GitHub Pages): https://mrsuleymanoglu.github.io/budget-control/
+Live site (GitHub Pages): https://mrsuleymanoglu.github.io/Budget-control/ (note the capital B — the lowercase link does not work)
 
 Or open `index.html` directly in a browser.
+
+## Android app (APK)
+
+The same app as an installable Android app — no login, no Play Store, and no permissions needed to open it. Every push to `index.html` rebuilds it automatically.
+
+Download the latest APK from the **latest** release: https://github.com/mrsuleymanoglu/Budget-control/releases/tag/latest
+
+On your phone: download `app-debug.apk`, open it, and allow installing from your browser if Android asks. Your entries are saved on your own phone, exactly like the web version.
+
+The Android wrapper lives in `android/` (a WebView showing the bundled `index.html`) and is built by `.github/workflows/build-apk.yml`.

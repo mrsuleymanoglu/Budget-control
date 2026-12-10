@@ -1,0 +1,1746 @@
+<!doctype html>
+<html lang="en" data-theme="green" data-appearance="auto">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#065c44" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)" />
+    <meta name="description" content="Track money in and out by pay cycle, reserve bills before payday, follow instalment plans and grow your savings." />
+    <!-- Installable web app (Add to Home Screen) -->
+    <link rel="manifest" href="data:application/octet-stream;base64,eyJiYWNrZ3JvdW5kX2NvbG9yIjoiI2VlZjJmMSIsImRlc2NyaXB0aW9uIjoiVHJhY2sgbW9uZXkgaW4gYW5kIG91dCBieSBwYXkgY3ljbGUsIHJlc2VydmUgYmlsbHMgYmVmb3JlIHBheWRheSwgZm9sbG93IGluc3RhbG1lbnQgcGxhbnMgYW5kIGdyb3cgeW91ciBzYXZpbmdzLiIsImRpc3BsYXkiOiJzdGFuZGFsb25lIiwiaWNvbnMiOlt7InB1cnBvc2UiOiJhbnkiLCJzaXplcyI6IjE5MngxOTIiLCJzcmMiOiJpY29uLTE5Mi5wbmciLCJ0eXBlIjoiaW1hZ2UvcG5nIn0seyJwdXJwb3NlIjoiYW55Iiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9LHsicHVycG9zZSI6Im1hc2thYmxlIiwic2l6ZXMiOiI1MTJ4NTEyIiwic3JjIjoiaWNvbi1tYXNrYWJsZS01MTIucG5nIiwidHlwZSI6ImltYWdlL3BuZyJ9XSwibmFtZSI6IkJ1ZGdldCBDb250cm9sIiwib3JpZW50YXRpb24iOiJwb3J0cmFpdCIsInNjb3BlIjoiLi4vIiwic2hvcnRfbmFtZSI6IkJ1ZGdldCIsInN0YXJ0X3VybCI6Ii4uL2luZGV4Lmh0bWwiLCJ0aGVtZV9jb2xvciI6IiMwNjVjNDQifQ==" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Budget Control" />
+    <link rel="apple-touch-icon" href="data:image/png;base64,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" />
+    <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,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" />
+    <link rel="icon" type="image/png" sizes="512x512" href="data:image/png;base64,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" />
+    <title>Budget Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --content: 560px;
+        --bg: #eef2f1;
+        --surface: #ffffff;
+        --surface-2: #e3ebe8;
+        --ink: #12211c;
+        --ink-soft: #4c5f58;
+        --line: #d3ddd9;
+        --accent: #0b7a5c;
+        --accent-strong: #065c44;
+        --accent-soft: #d7efe6;
+        --amber: #b97a0c;
+        --amber-soft: #fbeecd;
+        --red: #c23b2e;
+        --red-soft: #fbe3df;
+        --in: #0b7a5c;
+        --out: #c23b2e;
+        --nav-bg: rgba(255,255,255,.92);
+        --shadow: 0 10px 30px rgba(18,33,28,.08);
+        --hero1: #065c44;
+        --hero2: #0b7a5c;
+        color-scheme: light;
+      }
+      html[data-appearance="dark"][data-theme="blue"] {
+        --accent: #60a5fa;
+        --accent-strong: #93c5fd;
+        --accent-soft: #16283d;
+        --bg: #0b100e;
+        --surface-2: #1d2823;
+        --in: #60a5fa;
+        --hero1: #16345c;
+        --hero2: #1d4e89;
+      }
+      html[data-appearance="light"][data-theme="blue"] {
+        --accent: #2f6fd6;
+        --accent-strong: #1e4fa8;
+        --accent-soft: #dbe7fb;
+        --bg: #edf2f8;
+        --surface-2: #dce7f4;
+        --in: #2f6fd6;
+        --hero1: #1e4fa8;
+        --hero2: #2f6fd6;
+      }
+      html[data-appearance="dark"][data-theme="lavender"] {
+        --accent: #a78bfa;
+        --accent-strong: #c4b5fd;
+        --accent-soft: #241a3d;
+        --bg: #0b100e;
+        --surface-2: #1d2823;
+        --in: #a78bfa;
+        --hero1: #33255e;
+        --hero2: #4c3a86;
+      }
+      html[data-appearance="light"][data-theme="lavender"] {
+        --accent: #7c5cd6;
+        --accent-strong: #5b3fb0;
+        --accent-soft: #e9e4fb;
+        --bg: #f3f1f8;
+        --surface-2: #e6e0f3;
+        --in: #7c5cd6;
+        --hero1: #5b3fb0;
+        --hero2: #7c5cd6;
+      }
+      html[data-appearance="dark"][data-theme="peach"] {
+        --accent: #fb923c;
+        --accent-strong: #fdba74;
+        --accent-soft: #3a2412;
+        --bg: #0b100e;
+        --surface-2: #1d2823;
+        --in: #fb923c;
+        --hero1: #5e2f14;
+        --hero2: #8a4a1d;
+      }
+      html[data-appearance="light"][data-theme="peach"] {
+        --accent: #d96a2b;
+        --accent-strong: #a84a17;
+        --accent-soft: #fdebd9;
+        --bg: #fdf3ec;
+        --surface-2: #f5e3d3;
+        --in: #d96a2b;
+        --hero1: #a84a17;
+        --hero2: #d96a2b;
+      }
+      html[data-appearance="dark"][data-theme="rose"] {
+        --accent: #f472b6;
+        --accent-strong: #f9a8d4;
+        --accent-soft: #3d1626;
+        --bg: #0b100e;
+        --surface-2: #1d2823;
+        --in: #f472b6;
+        --hero1: #5e2140;
+        --hero2: #8a3260;
+      }
+      html[data-appearance="light"][data-theme="rose"] {
+        --accent: #c24a7a;
+        --accent-strong: #9d2f5e;
+        --accent-soft: #fbe4ee;
+        --bg: #fdf0f4;
+        --surface-2: #f6dfe8;
+        --in: #c24a7a;
+        --hero1: #9d2f5e;
+        --hero2: #c24a7a;
+      }
+
+html[data-theme="blue"] {
+        --accent: #2f6fd6;
+        --accent-strong: #1e4fa8;
+        --accent-soft: #dbe7fb;
+        --bg: #edf2f8;
+        --surface-2: #dce7f4;
+        --in: #2f6fd6;
+        --hero1: #1e4fa8;
+        --hero2: #2f6fd6;
+      }
+html[data-theme="lavender"] {
+        --accent: #7c5cd6;
+        --accent-strong: #5b3fb0;
+        --accent-soft: #e9e4fb;
+        --bg: #f3f1f8;
+        --surface-2: #e6e0f3;
+        --in: #7c5cd6;
+        --hero1: #5b3fb0;
+        --hero2: #7c5cd6;
+      }
+html[data-theme="peach"] {
+        --accent: #d96a2b;
+        --accent-strong: #a84a17;
+        --accent-soft: #fdebd9;
+        --bg: #fdf3ec;
+        --surface-2: #f5e3d3;
+        --in: #d96a2b;
+        --hero1: #a84a17;
+        --hero2: #d96a2b;
+      }
+html[data-theme="rose"] {
+        --accent: #c24a7a;
+        --accent-strong: #9d2f5e;
+        --accent-soft: #fbe4ee;
+        --bg: #fdf0f4;
+        --surface-2: #f6dfe8;
+        --in: #c24a7a;
+        --hero1: #9d2f5e;
+        --hero2: #c24a7a;
+      }
+      /* Dark-mode accent overrides per theme (auto mode). */
+      @media (prefers-color-scheme: dark) {
+        html[data-theme="blue"] {
+                --accent: #60a5fa;
+                --accent-strong: #93c5fd;
+                --accent-soft: #16283d;
+                --bg: #0b100e;
+                --surface-2: #1d2823;
+                --in: #60a5fa;
+                --hero1: #16345c;
+                --hero2: #1d4e89;
+              }
+      }
+      @media (prefers-color-scheme: dark) {
+        html[data-theme="lavender"] {
+                --accent: #a78bfa;
+                --accent-strong: #c4b5fd;
+                --accent-soft: #241a3d;
+                --bg: #0b100e;
+                --surface-2: #1d2823;
+                --in: #a78bfa;
+                --hero1: #33255e;
+                --hero2: #4c3a86;
+              }
+      }
+      @media (prefers-color-scheme: dark) {
+        html[data-theme="peach"] {
+                --accent: #fb923c;
+                --accent-strong: #fdba74;
+                --accent-soft: #3a2412;
+                --bg: #0b100e;
+                --surface-2: #1d2823;
+                --in: #fb923c;
+                --hero1: #5e2f14;
+                --hero2: #8a4a1d;
+              }
+      }
+      @media (prefers-color-scheme: dark) {
+        html[data-theme="rose"] {
+                --accent: #f472b6;
+                --accent-strong: #f9a8d4;
+                --accent-soft: #3d1626;
+                --bg: #0b100e;
+                --surface-2: #1d2823;
+                --in: #f472b6;
+                --hero1: #5e2140;
+                --hero2: #8a3260;
+              }
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b100e;
+          --surface: #141c19;
+          --surface-2: #1d2823;
+          --ink: #e8f1ec;
+          --ink-soft: #9db3aa;
+          --line: #2a3833;
+          --accent: #2fbf94;
+          --accent-strong: #5ad3ae;
+          --accent-soft: #17382d;
+          --amber: #e0a83e;
+          --amber-soft: #3a2d10;
+          --red: #f0766a;
+          --red-soft: #3d1d18;
+          --in: #2fbf94;
+          --out: #f0766a;
+          --nav-bg: rgba(16,23,20,.92);
+          --shadow: 0 10px 30px rgba(0,0,0,.35);
+          --hero1: #0d4d38;
+          --hero2: #126b4e;
+          color-scheme: dark;
+        }
+      }
+      /* Appearance: forced dark (same palette as the dark media query, green default). */
+      html[data-appearance="dark"] {
+        --bg: #0b100e;
+        --surface: #141c19;
+        --surface-2: #1d2823;
+        --ink: #e8f1ec;
+        --ink-soft: #9db3aa;
+        --line: #2a3833;
+        --accent: #2fbf94;
+        --accent-strong: #5ad3ae;
+        --accent-soft: #17382d;
+        --amber: #e0a83e;
+        --amber-soft: #3a2d10;
+        --red: #f0766a;
+        --red-soft: #3d1d18;
+        --in: #2fbf94;
+        --out: #f0766a;
+        --shadow: 0 10px 30px rgba(0,0,0,.35);
+        --hero1: #0d4d38;
+        --hero2: #126b4e;
+        color-scheme: dark;
+      }
+      html[data-appearance="light"] {
+        --bg: #eef2f1;
+        --surface: #ffffff;
+        --surface-2: #e3ebe8;
+        --ink: #12211c;
+        --ink-soft: #4c5f58;
+        --line: #d3ddd9;
+        --accent: #0b7a5c;
+        --accent-strong: #065c44;
+        --accent-soft: #d7efe6;
+        --amber: #b97a0c;
+        --amber-soft: #fbeecd;
+        --red: #c23b2e;
+        --red-soft: #fbe3df;
+        --in: #0b7a5c;
+        --out: #c23b2e;
+        --shadow: 0 10px 30px rgba(18,33,28,.08);
+        --hero1: #065c44;
+        --hero2: #0b7a5c;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.45;
+        /* Room for the fixed bottom nav, plus the iPhone home-indicator area. */
+        padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+      }
+      .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      .wrap { max-width: var(--content); margin: 0 auto; padding: calc(20px + env(safe-area-inset-top, 0px)) 16px 8px; }
+      h1 { font-size: 1.55rem; font-weight: 800; letter-spacing: -.01em; margin: 0 0 4px; }
+      h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 10px; }
+      .sub { color: var(--ink-soft); margin: 0 0 18px; font-size: .95rem; }
+      .view { display: none; }
+      .view.active { display: block; }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        box-shadow: var(--shadow);
+        margin-bottom: 14px;
+      }
+      .hero {
+        background: linear-gradient(150deg, var(--hero1, var(--accent-strong)), var(--hero2, var(--accent)));
+        color: #fff;
+        border: none;
+      }
+      .hero .label { font-size: .8rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+      .hero .big { font-size: 2.3rem; font-weight: 600; margin: 2px 0 2px; }
+      .hero .note { font-size: .9rem; opacity: .9; margin: 0; }
+      .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .grid2 .card { margin-bottom: 0; }
+      .stat-grid .card { margin-bottom: 0; }
+      .stat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+      .stat .label { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+      .stat .val { font-size: 1.35rem; font-weight: 600; margin-top: 2px; }
+      .stat .hint { font-size: .82rem; color: var(--ink-soft); margin-top: 2px; }
+      .pos { color: var(--in); }
+      .neg { color: var(--out); }
+
+      .empty {
+        border: 1.5px dashed var(--line);
+        border-radius: 18px;
+        padding: 22px 16px;
+        text-align: center;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+        background: transparent;
+      }
+      .empty strong { color: var(--ink); display: block; font-size: 1rem; margin-bottom: 4px; }
+      .empty p { margin: 0 0 12px; font-size: .92rem; }
+
+      label.f { display: block; font-size: .85rem; font-weight: 600; margin: 14px 0 6px; }
+      label.f:first-of-type { margin-top: 0; }
+      input, select, textarea {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        font: inherit;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        padding: 11px 12px;
+        min-height: 48px;
+      }
+      input[type="date"] { text-align: left; -webkit-appearance: none; appearance: none; }
+      input[type="date"]::-webkit-date-and-time-value { text-align: left; }
+      input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent); }
+      .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .row2 > *, .settings > *, .stat-grid > *, .grid2 > * { min-width: 0; }
+      .seg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; background: var(--surface-2); padding: 5px; border-radius: 14px; }
+      .seg > * { min-width: 0; }
+      .seg button {
+        border: none; background: transparent; color: var(--ink-soft);
+        font: inherit; font-weight: 700; border-radius: 10px; padding: 10px; min-height: 44px; cursor: pointer;
+      }
+      .seg button.on-in { background: var(--surface); color: var(--in); box-shadow: var(--shadow); }
+      .seg button.on-out { background: var(--surface); color: var(--out); box-shadow: var(--shadow); }
+
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+        border: none; cursor: pointer; font: inherit; font-weight: 700;
+        border-radius: 12px; padding: 12px 18px; min-height: 48px;
+        background: var(--accent); color: #fff; width: 100%;
+      }
+      .btn:active { transform: scale(.99); }
+      .btn.small { width: auto; padding: 8px 14px; min-height: 40px; font-size: .9rem; }
+      .btn.ghost { background: var(--surface-2); color: var(--ink); }
+      .btn.danger-ghost { background: transparent; color: var(--red); padding: 8px 10px; min-height: 40px; width: auto; font-size: .88rem; }
+
+      .item {
+        display: flex; align-items: center; gap: 12px;
+        padding: 12px 2px; border-bottom: 1px solid var(--line);
+      }
+      .item:last-child { border-bottom: none; }
+      .item .grow { flex: 1; min-width: 0; }
+      .catbar .cname, .catbar .camt { min-width: 0; }
+      nav.tabs button { min-width: 0; }
+      .item .name { font-weight: 600; overflow-wrap: anywhere; }
+      .item .meta { font-size: .83rem; color: var(--ink-soft); }
+      .item .amt { font-weight: 600; white-space: nowrap; }
+      .item .actions { display: flex; align-items: center; gap: 6px; margin-left: auto; flex: none; }
+      .item .actions .amt { margin-right: 2px; }
+      .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+      .dot.in { background: var(--in); }
+      .dot.out { background: var(--out); }
+
+      .badge {
+        display: inline-block; font-size: .74rem; font-weight: 700;
+        padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle;
+      }
+      .badge.due { background: var(--amber-soft); color: var(--amber); }
+      .badge.over { background: var(--red-soft); color: var(--red); }
+      .badge.ok { background: var(--accent-soft); color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .badge.ok { color: var(--accent); } }
+
+      .bar { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-top: 8px; }
+      .bar > div { height: 100%; background: var(--accent); border-radius: 999px; transition: width .3s ease; }
+      .catbar { display: flex; align-items: center; gap: 10px; padding: 7px 0; }
+      .catbar .cname { flex: 0 1 112px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; font-weight: 600; }
+      .catbar .track { flex: 1 1 auto; min-width: 0; height: 8px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+      .catbar .track > div { height: 100%; background: var(--out); opacity: .75; }
+      .catbar .camt { flex: none; text-align: right; font-size: .88rem; }
+
+      .settings { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+      .settings label { font-size: .8rem; font-weight: 600; color: var(--ink-soft); display: block; margin-bottom: 5px; }
+      .settings select { min-height: 44px; padding: 8px 10px; }
+
+      .toast {
+        position: fixed; left: 50%; transform: translateX(-50%) translateY(20px);
+        bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+        background: var(--ink); color: var(--bg); font-weight: 600; font-size: .92rem;
+        padding: 11px 18px; border-radius: 999px; opacity: 0; pointer-events: none;
+        transition: opacity .25s ease, transform .25s ease; z-index: 60; max-width: 92vw; text-align: center;
+      }
+      .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .undo-bar {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+        background: var(--ink); color: var(--bg); font-weight: 600; font-size: .92rem;
+        padding: 8px 8px 8px 18px; border-radius: 999px; z-index: 60;
+        display: none; align-items: center; gap: 12px; max-width: 92vw;
+        box-shadow: var(--shadow);
+      }
+      .undo-bar.show { display: inline-flex; }
+      .undo-bar button { border: none; background: var(--accent); color: #fff; font: inherit; font-weight: 800; border-radius: 999px; padding: 8px 16px; min-height: 36px; cursor: pointer; }
+      .edit-note { display: none; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; font-size: .9rem; font-weight: 600; margin-bottom: 12px; }
+      .edit-note.show { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .edit-note button { border: none; background: transparent; color: var(--amber); font: inherit; font-weight: 800; cursor: pointer; padding: 4px 6px; }
+      .section-label { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 20px 2px 8px; }
+      .ms-row { display: flex; align-items: center; gap: 12px; padding: 10px 2px; border-bottom: 1px solid var(--line); }
+      .ms-row:last-child { border-bottom: none; }
+      .ms-mark { flex: none; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .85rem; background: var(--surface-2); color: var(--ink-soft); }
+      .ms-row.done .ms-mark { background: var(--accent); color: #fff; }
+      .ms-row.next .ms-mark { background: var(--amber-soft); color: var(--amber); }
+      .ms-row .grow { flex: 1; min-width: 0; }
+      .ms-row .ms-amt { font-weight: 700; }
+      .ms-row .ms-meta { font-size: .83rem; color: var(--ink-soft); }
+      .ms-row.next .ms-meta { color: var(--amber); font-weight: 700; }
+      /* Milestone celebration: a burst of fireworks — bigger for bigger milestones */
+      #celebrate { position: fixed; inset: 0; z-index: 60; display: none; align-items: center; justify-content: center; pointer-events: none; }
+      #celebrate.show { display: flex; }
+      #celebrateText { position: relative; z-index: 2; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; font-weight: 800; font-size: 1.15rem; text-align: center; box-shadow: 0 12px 40px rgba(0,0,0,.25); animation: celebPop .45s ease-out; max-width: 86vw; }
+      #celebrate.fx-big #celebrateText { font-size: 1.4rem; padding: 20px 26px; }
+      @keyframes celebPop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+      #celebrateFx { position: absolute; inset: 0; overflow: hidden; }
+      .fx-bit { position: absolute; left: 50%; top: 42%; width: 9px; height: 9px; border-radius: 50%; animation: fxFly var(--dur, 2s) ease-out forwards; }
+      #celebrate.fx-medium .fx-bit { width: 11px; height: 11px; }
+      #celebrate.fx-big .fx-bit { width: 13px; height: 13px; }
+      @keyframes fxFly { from { transform: translate(0, 0) scale(1); opacity: 1; } to { transform: translate(var(--dx), var(--dy)) scale(.4) rotate(var(--rot)); opacity: 0; } }
+      .section-label:first-child { margin-top: 0; }
+
+      nav.tabs {
+        position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+        width: min(var(--content), 100%);
+        /* Solid card, not see-through, so the tabs never blend into the page behind them. */
+        background: var(--surface);
+        border-top: 2px solid var(--accent);
+        box-shadow: 0 -10px 28px rgba(18,33,28,.16);
+        display: grid; grid-template-columns: repeat(7, 1fr);
+        padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+        z-index: 50;
+      }
+      nav.tabs button {
+        border: none; background: transparent; cursor: pointer; font: inherit;
+        /* Tabs follow the theme: inactive in the theme's strong accent, so they stay visible. */
+        color: var(--accent-strong); font-size: .6rem; font-weight: 700; line-height: 1.15;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+        padding: 7px 1px 5px; min-height: 54px; border-radius: 12px; position: relative;
+      }
+      nav.tabs button svg { width: 22px; height: 22px; display: block; stroke-width: 2.2; }
+      /* The tab you're on is a solid pill in the theme accent, opposite colour text. */
+      nav.tabs button.active { color: #fff; background: var(--accent-strong); box-shadow: 0 4px 12px rgba(18,33,28,.22); }
+      /* Add is the main action: a solid theme-colour circle behind the plus. */
+      nav.tabs button[data-tab="add"] svg { background: var(--accent); color: #fff; border-radius: 50%; padding: 3px; width: 26px; height: 26px; }
+      nav.tabs button[data-tab="add"].active svg { background: rgba(255,255,255,.25); }
+      @media (prefers-color-scheme: dark) {
+        nav.tabs { box-shadow: 0 -10px 28px rgba(0,0,0,.5); }
+        nav.tabs button.active { color: #0b100e; }
+        nav.tabs button[data-tab="add"] svg { color: #0b100e; }
+        nav.tabs button[data-tab="add"].active svg { background: rgba(0,0,0,.2); }
+      }
+      html[data-appearance="dark"] nav.tabs { box-shadow: 0 -10px 28px rgba(0,0,0,.5); }
+      html[data-appearance="dark"] nav.tabs button.active { color: #0b100e; }
+      html[data-appearance="dark"] nav.tabs button[data-tab="add"] svg { color: #0b100e; }
+      html[data-appearance="dark"] nav.tabs button[data-tab="add"].active svg { background: rgba(0,0,0,.2); }
+      nav.tabs .pip {
+        position: absolute; top: 2px; right: calc(50% - 21px);
+        background: var(--amber); color: #fff; font-size: .62rem; font-weight: 800;
+        min-width: 17px; height: 17px; border-radius: 999px; display: none;
+        align-items: center; justify-content: center; padding: 0 4px;
+      }
+      .install-steps { margin: 10px 0 0; padding-left: 20px; color: var(--ink-soft); font-size: .94rem; }
+      .install-steps li { margin: 6px 0; }
+      .install-steps strong { color: var(--ink); }
+      .saved-note { display: flex; gap: 10px; align-items: flex-start; background: var(--accent-soft); border-radius: 12px; padding: 12px; margin-top: 12px; font-size: .9rem; }
+      .saved-note svg { width: 20px; height: 20px; flex: none; margin-top: 1px; color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .saved-note svg { color: var(--accent); } }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      /* Settings: swatches, language / appearance pickers */
+      .swatches { display: flex; flex-wrap: wrap; gap: 10px; }
+      .swatch { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 999px; padding: 7px 14px 7px 8px; font: inherit; font-weight: 700; font-size: .9rem; color: var(--ink); cursor: pointer; min-height: 44px; }
+      .swatch .swdot { width: 22px; height: 22px; border-radius: 50%; background: var(--sw); flex: none; border: 1px solid rgba(0,0,0,.12); }
+      .swatch.selected { border-color: var(--accent-strong); outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+      .pick-row { display: flex; flex-wrap: wrap; gap: 8px; }
+      .pick { border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 10px 16px; font: inherit; font-weight: 700; font-size: .9rem; min-height: 44px; cursor: pointer; }
+      .pick.selected { background: var(--accent-strong); color: #fff; border-color: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .pick.selected { color: #0b100e; } }
+      html[data-appearance="dark"] .pick.selected { color: #0b100e; }
+      .seg button.on { background: var(--surface); color: var(--accent-strong); box-shadow: var(--shadow); }
+      [dir="rtl"] .install-steps { padding-left: 0; padding-right: 20px; }
+      [dir="rtl"] .item .actions { margin-left: 0; margin-right: auto; }
+      [dir="rtl"] .catbar .camt { text-align: left; }
+      /* Plain-English helpers (new, display only — no data logic changed) */
+      .formula { margin: 10px 2px 0; font-size: .85rem; color: var(--ink-soft); text-align: center; }
+      .formula strong { color: var(--ink); }
+      .quick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
+      .quick .btn { width: 100%; }
+      .steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+      .steps li { counter-increment: step; display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+      .steps li:last-child { border-bottom: none; padding-bottom: 2px; }
+      .steps li::before { content: counter(step); flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent-soft); color: var(--accent-strong); font-weight: 800; font-size: .85rem; display: flex; align-items: center; justify-content: center; margin-top: 1px; }
+      .steps .stitle { font-weight: 700; }
+      .steps .sdesc { font-size: .9rem; color: var(--ink-soft); }
+      .steps .slink { margin-top: 6px; }
+      @media (max-width: 400px) {
+        .row2, .settings { grid-template-columns: 1fr; }
+        .stat-grid { gap: 10px; }
+      }
+      @media (prefers-color-scheme: dark) { .steps li::before { color: var(--accent); } }
+      @media (prefers-reduced-motion: reduce) {
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+
+      <!-- ============ OVERVIEW ============ -->
+      <section class="view active" id="view-overview">
+        <h1 data-i18n="ovTitle">Overview</h1>
+        <p class="sub" id="cycleLabel" data-i18n="ovSub">Your money at a glance.</p>
+
+        <div class="card hero">
+          <div class="label" data-i18n="safeLabel">Safe to spend</div>
+          <div class="big mono" id="safeSpend">—</div>
+          <p class="note" id="safeNote" data-i18n="safeEmpty">Add your first amount to get started.</p>
+          <p class="note" id="dailyLine" style="margin-top:6px;font-weight:600;"></p>
+        </div>
+        <p class="formula" data-i18n="formula">Balance − Reserved = Safe to spend</p>
+
+        <div class="quick">
+          <button type="button" class="btn" data-goto-add="in" data-i18n="quickIn">+ Money in</button>
+          <button type="button" class="btn ghost" data-goto-add="out" data-i18n="quickOut">− Money out</button>
+        </div>
+
+        <div class="card" id="startCard" style="display:none;">
+          <h2 data-i18n="startTitle">Start here — 3 steps</h2>
+          <ol class="steps">
+            <li><div><div class="stitle" data-i18n="step1Title">Set your payday</div><div class="sdesc" data-i18n="step1Desc">Pick the day you get paid in Settings. Your budget then runs payday to payday.</div></div></li>
+            <li><div><div class="stitle" data-i18n="step2Title">Add your money in</div><div class="sdesc" data-i18n="step2Desc">Salary first, then anything else coming in. That sets your balance.</div><div class="slink"><button type="button" class="btn small" data-goto-add="in" data-i18n="step2Btn">Add money in</button></div></div></li>
+            <li><div><div class="stitle" data-i18n="step3Title">Add your bills</div><div class="sdesc" data-i18n="step3Desc">Rent and bills go on the Payments tab, so the app sets that money aside for you.</div><div class="slink"><button type="button" class="btn small ghost" data-goto="payments" data-i18n="step3Btn">Go to Payments</button></div></div></li>
+          </ol>
+        </div>
+
+        <div class="section-label" data-i18n="nextUp">Next up</div>
+        <div class="card">
+          <h2 data-i18n="comingTitle">Coming up</h2>
+          <div id="upcomingList"></div>
+        </div>
+
+        <div class="section-label" data-i18n="thisCycle">This pay cycle</div>
+        <div class="stat-grid">
+          <div class="card stat">
+            <div class="label" data-i18n="statBalance">Balance</div>
+            <div class="val mono" id="statBalance">—</div>
+            <div class="hint" data-i18n="statBalanceHint">Everything in minus everything out</div>
+          </div>
+          <div class="card stat">
+            <div class="label" data-i18n="statReserved">Reserved</div>
+            <div class="val mono" id="statReserved">—</div>
+            <div class="hint" data-i18n="statReservedHint">Set aside for payments due in the next 30 days</div>
+          </div>
+          <div class="card stat">
+            <div class="label" data-i18n="statIn">Money in</div>
+            <div class="val mono pos" id="statIn">—</div>
+            <div class="hint" id="statInHint" data-i18n="statInHint">This pay cycle</div>
+          </div>
+          <div class="card stat">
+            <div class="label" data-i18n="statOut">Money out</div>
+            <div class="val mono neg" id="statOut">—</div>
+            <div class="hint" id="statOutHint" data-i18n="statOutHint">This pay cycle</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="settingsCardTitle">Settings</h2>
+          <p class="sub" style="margin-bottom:12px;" data-i18n="settingsCardText">Colours, language, payday, currency and backup all live in Settings.</p>
+          <button type="button" class="btn ghost" data-goto="settings" data-i18n="settingsCardBtn">Open Settings</button>
+        </div>
+
+
+
+
+
+<div class="card" id="installCard">
+          <h2 id="installTitle" data-i18n="installTitle">Use it like an app on iPhone</h2>
+          <div id="installSteps">
+            <p class="sub" style="margin:0;" data-i18n="installIntro">Add it to your Home Screen and it opens full-screen, with its own icon — no browser bar.</p>
+            <ol class="install-steps">
+              <li data-i18n="installStep1">Open this page in Safari</li>
+              <li data-i18n="installStep2">Tap the Share button</li>
+              <li data-i18n="installStep3">Tap Add to Home Screen, then Add</li>
+              <li data-i18n="installStep4">Open Budget Control from your Home Screen</li>
+            </ol>
+          </div>
+          <p class="sub" id="installedNote" style="margin:0;display:none;" data-i18n="installedNote">You're using the Home Screen app — it opens full-screen from your icon.</p>
+          <div class="saved-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <span><strong data-i18n="savedStrong">Saved on this phone.</strong> <span data-i18n="savedText">Everything you enter is saved on this device, so it's still here when you close the app, reopen it, or restart your phone. It only goes if you delete the Home Screen app or clear Safari website data.</span></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ADD ============ -->
+      <section class="view" id="view-add">
+        <h1 data-i18n="addTitle">Add an amount</h1>
+        <p class="sub" data-i18n="addSub">One entry — the app files it and recalculates everything.</p>
+        <div class="card">
+          <div class="edit-note" id="editNote"><span data-i18n="editNoteText">Editing an entry — change it below, then save.</span><button type="button" id="cancelEdit" data-i18n="cancel">Cancel</button></div>
+          <div class="seg" role="group" aria-label="Money in or out">
+            <button type="button" id="segIn" data-i18n="segIn">Money in</button>
+            <button type="button" id="segOut" class="on-out" data-i18n="segOut">Money out</button>
+          </div>
+          <form id="entryForm">
+            <label class="f" for="eAmount" data-i18n="fAmount">Amount</label>
+            <input id="eAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+            <label class="f" for="eCategory" data-i18n="fCategory">Category</label>
+            <select id="eCategory"></select>
+            <div class="row2">
+              <div>
+                <label class="f" for="eDate" data-i18n="fDate">Date</label>
+                <input id="eDate" type="date" required />
+              </div>
+              <div>
+                <label class="f" for="eNote"><span data-i18n="fNote">Note</span> <span style="color:var(--ink-soft);font-weight:400;" data-i18n="optional">(optional)</span></label>
+                <input id="eNote" type="text" placeholder="e.g. Weekly shop" data-i18n-placeholder="phNote" maxlength="60" />
+              </div>
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn" type="submit" id="entrySubmit" data-i18n="addAmount">Add amount</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ ACTIVITY ============ -->
+      <section class="view" id="view-activity">
+        <h1 data-i18n="actTitle">Activity</h1>
+        <p class="sub" data-i18n="actSub">Where the money went, grouped by category for this pay cycle.</p>
+        <div class="card" id="catCard">
+          <h2 data-i18n="catTitle">Spending by category</h2>
+          <p class="sub" id="trendLine" style="margin-bottom:12px;">—</p>
+          <div id="catList"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="allEntries">All entries</h2>
+          <div id="entryList"></div>
+        </div>
+      </section>
+
+      <!-- ============ PAYMENTS ============ -->
+      <section class="view" id="view-payments">
+        <h1 data-i18n="payTitle">Payments</h1>
+        <p class="sub" data-i18n="paySub">Bills and one-off payments to set money aside for.</p>
+        <div class="card">
+          <h2 data-i18n="upPayTitle">Upcoming payments</h2>
+          <div id="paymentList"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="addPayTitle">Add a payment</h2>
+          <form id="paymentForm">
+            <label class="f" for="pName" data-i18n="pName">Name</label>
+            <input id="pName" type="text" placeholder="e.g. Rent" data-i18n-placeholder="phRent" maxlength="50" required />
+            <div class="row2">
+              <div>
+                <label class="f" for="pAmount" data-i18n="pAmount">Amount</label>
+                <input id="pAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+              </div>
+              <div>
+                <label class="f" for="pDate" data-i18n="pDate">Due date</label>
+                <input id="pDate" type="date" required />
+              </div>
+            </div>
+            <div class="row2">
+              <div>
+                <label class="f" for="pRepeat" data-i18n="pRepeat">Repeats</label>
+                <select id="pRepeat">
+                  <option value="once" data-i18n="repeatOnce">Just once</option>
+                  <option value="monthly" data-i18n="repeatMonthly">Every month</option>
+                </select>
+              </div>
+              <div>
+                <label class="f" for="pCategory" data-i18n="pCategory">Category</label>
+                <select id="pCategory"></select>
+              </div>
+            </div>
+            <div style="margin-top:18px;">
+              <button class="btn" type="submit" data-i18n="addPaymentBtn">Add payment</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ INSTALMENTS ============ -->
+      <section class="view" id="view-instalments">
+        <h1 data-i18n="instTitle">Instalments</h1>
+        <p class="sub" data-i18n="instSub">Things you're paying off month by month, and how far along each one is.</p>
+        <div id="planList"></div>
+        <div class="card">
+          <h2 data-i18n="addPlanTitle">Add an instalment plan</h2>
+          <form id="planForm">
+            <label class="f" for="iName" data-i18n="iName">Name</label>
+            <input id="iName" type="text" placeholder="e.g. Phone, loan, holiday tickets" data-i18n-placeholder="phPlan" maxlength="50" required />
+            <div class="row2">
+              <div>
+                <label class="f" for="iAmount" data-i18n="iAmount">Amount per payment</label>
+                <input id="iAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+              </div>
+              <div>
+                <label class="f" for="iCategory" data-i18n="iCategory">Category</label>
+                <select id="iCategory"></select>
+              </div>
+            </div>
+            <div class="row2">
+              <div>
+                <label class="f" for="iTotal" data-i18n="iTotal">Number of payments</label>
+                <input id="iTotal" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 12" data-i18n-placeholder="phTotal" required />
+              </div>
+              <div>
+                <label class="f" for="iMade" data-i18n="iMade">Already paid</label>
+                <input id="iMade" type="number" inputmode="numeric" min="0" step="1" value="0" required />
+              </div>
+            </div>
+            <label class="f" for="iDate" data-i18n="iDate">First payment due</label>
+            <input id="iDate" type="date" required />
+            <div style="margin-top:18px;">
+              <button class="btn" type="submit" data-i18n="addPlanBtn">Add plan</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- ============ SAVINGS ============ -->
+      <section class="view" id="view-savings">
+        <h1 data-i18n="savTitle">Savings</h1>
+        <p class="sub" data-i18n="savSub">Watch it grow — every deposit counts.</p>
+        <div class="card hero">
+          <div class="label" data-i18n="savedSoFar">Saved so far</div>
+          <div class="big mono" id="savTotal">—</div>
+          <p class="note" id="savMotivate">Set a goal below and make your first deposit.</p>
+          <div class="bar" style="background:rgba(255,255,255,.25);"><div id="savBar" style="background:#fff;width:0%;"></div></div>
+          <p class="note" id="savGoalLine" style="margin-top:8px;"></p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="msTitle">Milestones</h2>
+          <p class="sub" style="margin-bottom:6px;" data-i18n="msSub">Small wins on the way to your goal — every one counts.</p>
+          <div id="msList"></div>
+        </div>
+        <div class="card">
+          <h2 data-i18n="moveTitle">Move money</h2>
+          <form id="savForm">
+            <div class="row2">
+              <div>
+                <label class="f" for="sAmount" data-i18n="sAmount">Amount</label>
+                <input id="sAmount" type="number" inputmode="decimal" min="0.01" step="0.01" placeholder="0.00" required />
+              </div>
+              <div>
+                <label class="f" for="sDate" data-i18n="sDate">Date</label>
+                <input id="sDate" type="date" required />
+              </div>
+            </div>
+            <label class="f" for="sNote"><span data-i18n="sNote">Note</span> <span style="color:var(--ink-soft);font-weight:400;" data-i18n="optional">(optional)</span></label>
+            <input id="sNote" type="text" placeholder="e.g. Payday savings" data-i18n-placeholder="phSavNote" maxlength="60" />
+            <div class="row2" style="margin-top:16px;">
+              <button class="btn" type="submit" data-i18n="addSavBtn">Add to savings</button>
+              <button class="btn ghost" type="button" id="savWithdraw" data-i18n="takeOutBtn">Take out</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2 data-i18n="goalTitle">Savings goal</h2>
+          <form id="goalForm">
+            <label class="f" for="gAmount" data-i18n="gAmount">Goal amount</label>
+            <input id="gAmount" type="number" inputmode="decimal" min="0" step="0.01" placeholder="e.g. 1000" data-i18n-placeholder="phGoal" />
+            <div style="margin-top:14px;">
+              <button class="btn ghost" type="submit" data-i18n="setGoalBtn">Set goal</button>
+            </div>
+          </form>
+        </div>
+        <div class="card">
+          <h2 data-i18n="histTitle">History</h2>
+          <div id="savList"></div>
+        </div>
+      </section>
+      <!-- ============ SETTINGS ============ -->
+      <section class="view" id="view-settings">
+        <h1 data-i18n="setTitle">Settings</h1>
+        <p class="sub" data-i18n="setSub">Make the app yours.</p>
+
+        <div class="card">
+          <h2 data-i18n="colourTitle">Colour</h2>
+          <p class="sub" style="margin-bottom:12px;" data-i18n="colourDesc">Soft colours, easy on the eyes.</p>
+          <div class="swatches">
+            <button type="button" class="swatch" data-theme-pick="green" style="--sw:#0b7a5c;"><span class="swdot"></span><span data-i18n="themeGreen">Green</span></button>
+            <button type="button" class="swatch" data-theme-pick="blue" style="--sw:#5b8fd6;"><span class="swdot"></span><span data-i18n="themeBlue">Blue</span></button>
+            <button type="button" class="swatch" data-theme-pick="lavender" style="--sw:#8a7bd6;"><span class="swdot"></span><span data-i18n="themeLavender">Lavender</span></button>
+            <button type="button" class="swatch" data-theme-pick="peach" style="--sw:#e08a52;"><span class="swdot"></span><span data-i18n="themePeach">Peach</span></button>
+            <button type="button" class="swatch" data-theme-pick="rose" style="--sw:#d06a92;"><span class="swdot"></span><span data-i18n="themeRose">Rose</span></button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="langTitle">Language</h2>
+          <div class="pick-row">
+            <button type="button" class="pick" data-lang-pick="en">English</button>
+            <button type="button" class="pick" data-lang-pick="tr">Türkçe</button>
+            <button type="button" class="pick" data-lang-pick="es">Español</button>
+            <button type="button" class="pick" data-lang-pick="pt">Português</button>
+            <button type="button" class="pick" data-lang-pick="ar">العربية</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="appTitle">Appearance</h2>
+          <div class="seg" id="appearanceSeg" role="group" aria-label="Appearance">
+            <button type="button" data-appearance-pick="auto" data-i18n="appAuto">Auto</button>
+            <button type="button" data-appearance-pick="light" data-i18n="appLight">Light</button>
+            <button type="button" data-appearance-pick="dark" data-i18n="appDark">Dark</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="curTitle">Currency</h2>
+          <div class="settings">
+            <div>
+              <label for="setCurrency" data-i18n="curLabel">Currency</label>
+              <select id="setCurrency">
+                <option value="EUR">Euro (€)</option>
+                <option value="GBP">Pound (£)</option>
+                <option value="USD">Dollar ($)</option>
+                <option value="TRY">Lira (₺)</option>
+                <option value="CHF">Franc (CHF)</option>
+                <option value="AUD">Australian $ (A$)</option>
+                <option value="CAD">Canadian $ (C$)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 data-i18n="payTitle2">Payday</h2>
+          <div class="settings">
+            <div>
+              <label for="setPayday" data-i18n="payLabel">Payday (day of month)</label>
+              <select id="setPayday"></select>
+            </div>
+          </div>
+          <p class="sub" style="margin:12px 0 0;" data-i18n="cycleNote">Your budget cycle runs from one payday to the day before the next, so bills that land just before payday stay in the cycle that has to cover them.</p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="dataTitle">Your data</h2>
+          <p class="sub" style="margin-bottom:12px;" data-i18n="dataText">Everything lives on this phone. Download a backup now and then, so you can restore it if you ever clear Safari data or change phones.</p>
+          <div class="row2">
+            <button type="button" class="btn" id="exportBtn" data-i18n="exportBtn">Download backup</button>
+            <button type="button" class="btn ghost" id="importBtn" data-i18n="importBtn">Restore backup</button>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" class="sr" aria-label="Choose a backup file" />
+          <p class="sub" style="margin:10px 0 0;" data-i18n="dataNote">The backup is a file with your entries, payments, plans and savings — nothing leaves your phone unless you share that file yourself.</p>
+        </div>
+
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status"></div>
+    <div class="undo-bar" id="undoBar" role="status"><span id="undoText">Deleted.</span><button type="button" id="undoBtn" data-i18n="undo">Undo</button></div>
+    <div id="celebrate" aria-hidden="true"><div id="celebrateFx"></div><div id="celebrateText"></div></div>
+
+    <nav class="tabs" aria-label="Budget Control sections">
+      <button type="button" data-tab="overview" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>
+        <span data-i18n="tabOverview">Overview</span>
+      </button>
+      <button type="button" data-tab="add">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <span data-i18n="tabAdd">Add</span>
+      </button>
+      <button type="button" data-tab="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <span data-i18n="tabActivity">Activity</span>
+      </button>
+      <button type="button" data-tab="payments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <span data-i18n="tabPayments">Payments</span>
+        <span class="pip" id="payPip">0</span>
+      </button>
+      <button type="button" data-tab="instalments">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+        <span data-i18n="tabPlans">Plans</span>
+        <span class="pip" id="planPip">0</span>
+      </button>
+      <button type="button" data-tab="savings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7c0-1.7-3.1-3-7-3S5 5.3 5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3z"/><path d="M5 7c0 1.7 3.1 3 7 3s7-1.3 7-3"/><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+        <span data-i18n="tabSavings">Savings</span>
+      </button>
+      <button type="button" data-tab="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="tabSettings">Settings</span>
+      </button>
+    </nav>
+
+    <script>
+      "use strict";
+      // All data is saved in this device's local storage, so it persists
+      // after closing the app, reopening it and restarting the phone.
+      // It is only lost if the Home Screen app is deleted or Safari
+      // website data is cleared. A fresh install starts completely empty.
+      var STORAGE_KEY = "budget-control-v1";
+
+      var LOCALES = { en: "en-GB", tr: "tr-TR", es: "es-ES", pt: "pt-PT", ar: "ar-EG" };
+      var THEMES = ["green", "blue", "lavender", "peach", "rose"];
+      var LANGS = ["en", "tr", "es", "pt", "ar"];
+      var APPEARANCES = ["auto", "light", "dark"];
+      var CAT_KEYS = { "Groceries": "catGroceries", "Eating out": "catEatingOut", "Transport": "catTransport", "Housing": "catHousing", "Bills": "catBills", "Shopping": "catShopping", "Entertainment": "catEntertainment", "Health": "catHealth", "Travel": "catTravel", "Other spending": "catOtherSpending", "Salary": "catSalary", "Payback": "catPayback", "Refund": "catRefund", "Other income": "catOtherIncome" };
+      var I18N = {"en": {"tabOverview": "Overview", "tabAdd": "Add", "tabActivity": "Activity", "tabPayments": "Payments", "tabPlans": "Plans", "tabSavings": "Savings", "tabSettings": "Settings", "ovTitle": "Overview", "ovSub": "Your money at a glance.", "safeLabel": "Safe to spend", "safeEmpty": "Add your first amount to get started.", "formula": "Balance − Reserved = Safe to spend", "quickIn": "+ Money in", "quickOut": "− Money out", "startTitle": "Start here — 3 steps", "step1Title": "Set your payday", "step1Desc": "Pick the day you get paid in Settings. Your budget then runs payday to payday.", "step2Title": "Add your money in", "step2Desc": "Salary first, then anything else coming in. That sets your balance.", "step2Btn": "Add money in", "step3Title": "Add your bills", "step3Desc": "Rent and bills go on the Payments tab, so the app sets that money aside for you.", "step3Btn": "Go to Payments", "nextUp": "Next up", "comingTitle": "Coming up", "thisCycle": "This pay cycle", "statBalance": "Balance", "statBalanceHint": "Everything in minus everything out", "statReserved": "Reserved", "statReservedHint": "Set aside for payments due in the next 30 days", "statIn": "Money in", "statInHint": "This pay cycle", "statOut": "Money out", "statOutHint": "This pay cycle", "settingsCardTitle": "Settings", "settingsCardText": "Colours, language, payday, currency and backup all live in Settings.", "settingsCardBtn": "Open Settings", "installTitle": "Use it like an app on iPhone", "installIntro": "Add it to your Home Screen and it opens full-screen, with its own icon — no browser bar.", "installStep1": "Open this page in Safari", "installStep2": "Tap the Share button", "installStep3": "Tap Add to Home Screen, then Add", "installStep4": "Open Budget Control from your Home Screen", "installedNote": "You're using the Home Screen app — it opens full-screen from your icon.", "savedStrong": "Saved on this phone.", "savedText": "Everything you enter is saved on this device, so it's still here when you close the app, reopen it, or restart your phone. It only goes if you delete the Home Screen app or clear Safari website data.", "addTitle": "Add an amount", "addSub": "One entry — the app files it and recalculates everything.", "segIn": "Money in", "segOut": "Money out", "fAmount": "Amount", "fCategory": "Category", "fDate": "Date", "fNote": "Note", "optional": "(optional)", "addAmount": "Add amount", "saveChanges": "Save changes", "editNoteText": "Editing an entry — change it below, then save.", "cancel": "Cancel", "phNote": "e.g. Weekly shop", "actTitle": "Activity", "actSub": "Where the money went, grouped by category for this pay cycle.", "catTitle": "Spending by category", "allEntries": "All entries", "payTitle": "Payments", "paySub": "Bills and one-off payments to set money aside for.", "upPayTitle": "Upcoming payments", "addPayTitle": "Add a payment", "pName": "Name", "pAmount": "Amount", "pDate": "Due date", "pRepeat": "Repeats", "pCategory": "Category", "repeatOnce": "Just once", "repeatMonthly": "Every month", "addPaymentBtn": "Add payment", "phRent": "e.g. Rent", "dueWord": "Due", "monthly": "Monthly", "once": "One-off", "instTitle": "Instalments", "instSub": "Things you're paying off month by month, and how far along each one is.", "addPlanTitle": "Add an instalment plan", "iName": "Name", "iAmount": "Amount per payment", "iCategory": "Category", "iTotal": "Number of payments", "iMade": "Already paid", "iDate": "First payment due", "addPlanBtn": "Add plan", "phPlan": "e.g. Phone, loan, holiday tickets", "markNext": "Mark next payment paid", "planAll": "All {n} payments made.", "planNext": "Payment {a} of {b} · next due {date}", "paidSoFar": "Paid so far", "stillToPay": "Still to pay", "perMonth": "/mo", "paidOff": "Paid off", "savTitle": "Savings", "savSub": "Watch it grow — every deposit counts.", "savedSoFar": "Saved so far", "moveTitle": "Move money", "sAmount": "Amount", "sDate": "Date", "sNote": "Note", "addSavBtn": "Add to savings", "takeOutBtn": "Take out", "goalTitle": "Savings goal", "gAmount": "Goal amount", "setGoalBtn": "Set goal", "histTitle": "History", "phSavNote": "e.g. Payday savings", "phGoal": "e.g. 1000", "noGoal": "No goal set yet.", "goalLine": "{total} of {goal} goal · {pct}% there", "goalReached": " — goal reached!", "goalToGo": " · {amount} to go.", "deposit": "Deposit", "withdrawal": "Withdrawal", "savMsg0": "Every goal starts with the first deposit.", "savMsg1": "You've started — that's the hardest part done.", "savMsg25": "A quarter of the way there. Keep it rolling.", "savMsg50": "Halfway! Your future self says thanks.", "savMsg75": "Three quarters there — nearly over the line.", "savMsg100": "Goal smashed. Time to set the next one.", "savMsgGrow": "It's growing — set a goal below to aim at.", "setTitle": "Settings", "setSub": "Make the app yours.", "colourTitle": "Colour", "colourDesc": "Soft colours, easy on the eyes.", "langTitle": "Language", "appTitle": "Appearance", "appAuto": "Auto", "appLight": "Light", "appDark": "Dark", "curTitle": "Currency", "curLabel": "Currency", "payTitle2": "Payday", "payLabel": "Payday (day of month)", "cycleNote": "Your budget cycle runs from one payday to the day before the next, so bills that land just before payday stay in the cycle that has to cover them.", "dataTitle": "Your data", "dataText": "Everything lives on this phone. Download a backup now and then, so you can restore it if you ever clear Safari data or change phones.", "dataNote": "The backup is a file with your entries, payments, plans and savings — nothing leaves your phone unless you share that file yourself.", "exportBtn": "Download backup", "importBtn": "Restore backup", "themeGreen": "Green", "themeBlue": "Blue", "themeLavender": "Lavender", "themePeach": "Peach", "themeRose": "Rose", "catGroceries": "Groceries", "catEatingOut": "Eating out", "catTransport": "Transport", "catHousing": "Housing", "catBills": "Bills", "catShopping": "Shopping", "catEntertainment": "Entertainment", "catHealth": "Health", "catTravel": "Travel", "catOtherSpending": "Other spending", "catSalary": "Salary", "catPayback": "Payback", "catRefund": "Refund", "catOtherIncome": "Other income", "cycleLabel": "Pay cycle {start} – {end} · payday is the {ordinal}.", "safeReserved": "{amount} is reserved for what's coming up, so this is what's really yours to spend.", "safeFree": "Nothing reserved right now — this is all yours to spend.", "dailyLine": "That's {amount} a day until {date} ({days} days left).", "dailyLineOne": "That's {amount} a day until {date} (1 day left).", "dailyNone": "Nothing left to spend per day — the reserved amount covers the balance.", "trendNone": "No spending to compare yet — add an amount and it will show here.", "trendNoPrev": "Spent {a} this cycle. Nothing recorded last cycle.", "trendLess": "Spent {a} this cycle, {b} less than last cycle ({c}).", "trendMore": "Spent {a} this cycle, {b} more than last cycle ({c}).", "emptyUpcomingTitle": "Nothing coming up", "emptyUpcomingText": "Add a bill on the Payments tab or a plan on the Plans tab and it will show up here.", "emptyCatTitle": "No spending yet this cycle", "emptyCatText": "Amounts you add will be grouped here by category.", "emptyEntriesTitle": "No entries yet", "emptyEntriesText": "Tap Add below and enter your first amount.", "emptyPayTitle": "No payments set up", "emptyPayText": "Add rent, bills or any payment you need to set money aside for.", "emptyPlanTitle": "No instalment plans yet", "emptyPlanText": "Add a loan, a phone contract or anything you pay off monthly, and the app will track each payment.", "emptySavTitle": "No savings movements yet", "emptySavText": "Add your first deposit above and watch the total climb.", "dueOverdue": "Overdue", "dueToday": "Due today", "dueIn": "Due in {n} days", "dueInOne": "Due in 1 day", "kindPayment": "Payment", "kindInstalment": "Instalment", "edit": "Edit", "delete": "Delete", "markPaid": "Mark paid", "paymentDefault": "Payment", "planDefault": "Plan", "instalmentSuffix": " instalment", "toastAmount": "Enter an amount above zero.", "toastIn": "Money in added.", "toastOut": "Money out added.", "toastEntryUpdated": "Entry updated.", "toastPayAdded": "Payment added — it's now reserved in your safe-to-spend.", "toastPlanCheck": "Check the amount and number of payments.", "toastPlanAdded": "Plan added — the next payment is reserved in your safe-to-spend.", "toastSavMore": "That's more than you've saved so far.", "toastSavAdded": "Added to savings. Nice one.", "toastSavOut": "Taken out of savings.", "toastGoalSet": "Goal set. Go get it.", "toastGoalCleared": "Goal cleared.", "toastBackupDown": "Backup downloaded.", "toastBackupRestored": "Backup restored.", "toastBackupBad": "That file isn't a Budget Control backup — nothing changed.", "paidToast": "{name} marked as paid.", "planDoneToast": "{name} is fully paid off!", "planStepToast": "{name} — payment {a} of {b} done.", "deletedSuffix": " deleted.", "restored": "{name} restored.", "undo": "Undo", "installedTitle": "Installed as an app", "phTotal": "e.g. 12", "entryWord": "Entry", "msTitle": "Milestones", "msSub": "Small wins on the way to your goal — every one counts.", "msReached": "Reached", "msToGo": "{amount} to go", "msNext": "Next milestone", "msAdd": "Add milestone", "msEmpty": "No milestones yet — add one below to aim at.", "msAllDone": "Every milestone reached — amazing. Add a bigger one?", "toastMsAdded": "Milestone added.", "toastMsDel": "Milestone deleted.", "phMsAmount": "e.g. 750", "msCelebrate": "{amount} milestone reached! 🎉"}, "tr": {"tabOverview": "Genel Bakış", "tabAdd": "Ekle", "tabActivity": "Hareketler", "tabPayments": "Ödemeler", "tabPlans": "Planlar", "tabSavings": "Birikim", "tabSettings": "Ayarlar", "ovTitle": "Genel Bakış", "ovSub": "Paran bir bakışta.", "safeLabel": "Harcayabileceğin", "safeEmpty": "Başlamak için ilk tutarı ekle.", "formula": "Bakiye − Ayrılan = Harcayabileceğin", "quickIn": "+ Para girişi", "quickOut": "− Para çıkışı", "startTitle": "Buradan başla — 3 adım", "step1Title": "Maaş gününü ayarla", "step1Desc": "Ayarlar'da maaş aldığın günü seç. Bütçen maaş gününden maaş gününe işler.", "step2Title": "Para girişini ekle", "step2Desc": "Önce maaş, sonra gelen diğer paralar. Bu, bakiyeni belirler.", "step2Btn": "Para girişi ekle", "step3Title": "Faturalarını ekle", "step3Desc": "Kira ve faturalar Ödemeler sekmesine; uygulama o parayı senin için ayırır.", "step3Btn": "Ödemelere git", "nextUp": "Sırada ne var", "comingTitle": "Yaklaşanlar", "thisCycle": "Bu maaş dönemi", "statBalance": "Bakiye", "statBalanceHint": "Giren eksi çıkan", "statReserved": "Ayrılan", "statReservedHint": "Önümüzdeki 30 günde ödenecekler için ayrıldı", "statIn": "Para girişi", "statInHint": "Bu maaş dönemi", "statOut": "Para çıkışı", "statOutHint": "Bu maaş dönemi", "settingsCardTitle": "Ayarlar", "settingsCardText": "Renkler, dil, maaş günü, para birimi ve yedekleme Ayarlar'da.", "settingsCardBtn": "Ayarları aç", "installTitle": "iPhone'da uygulama gibi kullan", "installIntro": "Ana Ekrana ekle; kendi simgesiyle tam ekran açılır — tarayıcı çubuğu yok.", "installStep1": "Bu sayfayı Safari'de aç", "installStep2": "Paylaş düğmesine dokun", "installStep3": "Ana Ekrana Ekle'ye, ardından Ekle'ye dokun", "installStep4": "Ana Ekrandan Bütçe Kontrolü aç", "installedNote": "Ana Ekran uygulamasını kullanıyorsun — simgenden tam ekran açılır.", "savedStrong": "Bu telefona kaydedildi.", "savedText": "Girdiğin her şey bu cihazda saklanır; uygulamayı kapatsan, yeniden açsan ya da telefonu yeniden başlatsan bile durur. Yalnızca Ana Ekran uygulamasını silersen ya da Safari site verilerini temizlersen gider.", "addTitle": "Tutar ekle", "addSub": "Tek bir giriş — uygulama onu kaydeder ve her şeyi yeniden hesaplar.", "segIn": "Para girişi", "segOut": "Para çıkışı", "fAmount": "Tutar", "fCategory": "Kategori", "fDate": "Tarih", "fNote": "Not", "optional": "(isteğe bağlı)", "addAmount": "Tutarı ekle", "saveChanges": "Değişiklikleri kaydet", "editNoteText": "Bir girişi düzenliyorsun — aşağıdan değiştir ve kaydet.", "cancel": "İptal", "phNote": "örn. Haftalık market", "actTitle": "Hareketler", "actSub": "Bu maaş döneminde para nereye gitti, kategoriye göre.", "catTitle": "Kategoriye göre harcama", "allEntries": "Tüm girişler", "payTitle": "Ödemeler", "paySub": "Kenara para ayırman gereken faturalar ve tek seferlik ödemeler.", "upPayTitle": "Yaklaşan ödemeler", "addPayTitle": "Ödeme ekle", "pName": "Ad", "pAmount": "Tutar", "pDate": "Son ödeme tarihi", "pRepeat": "Tekrar", "pCategory": "Kategori", "repeatOnce": "Tek seferlik", "repeatMonthly": "Her ay", "addPaymentBtn": "Ödeme ekle", "phRent": "örn. Kira", "dueWord": "Son ödeme", "monthly": "Aylık", "once": "Tek seferlik", "instTitle": "Taksitler", "instSub": "Ay ay ödediğin şeyler ve her birinde ne kadar ilerlediğin.", "addPlanTitle": "Taksit planı ekle", "iName": "Ad", "iAmount": "Ödeme başına tutar", "iCategory": "Kategori", "iTotal": "Ödeme sayısı", "iMade": "Ödenen", "iDate": "İlk ödeme tarihi", "addPlanBtn": "Plan ekle", "phPlan": "örn. Telefon, kredi, tatil biletleri", "markNext": "Sonraki ödemeyi ödendi işaretle", "planAll": "Tüm {n} ödeme yapıldı.", "planNext": "{a}. ödeme, toplam {b} · sonraki son ödeme {date}", "paidSoFar": "Şimdiye kadar ödenen", "stillToPay": "Kalan", "perMonth": "/ay", "paidOff": "Ödendi", "savTitle": "Birikim", "savSub": "Büyümesini izle — her yatırma önemli.", "savedSoFar": "Şimdiye kadar biriken", "moveTitle": "Para taşı", "sAmount": "Tutar", "sDate": "Tarih", "sNote": "Not", "addSavBtn": "Birikime ekle", "takeOutBtn": "Çek", "goalTitle": "Birikim hedefi", "gAmount": "Hedef tutar", "setGoalBtn": "Hedefi ayarla", "histTitle": "Geçmiş", "phSavNote": "örn. Maaş günü birikimi", "phGoal": "örn. 1000", "noGoal": "Henüz hedef yok.", "goalLine": "{total} / {goal} hedef · %{pct} tamamlandı", "goalReached": " — hedefe ulaşıldı!", "goalToGo": " · {amount} kaldı.", "deposit": "Yatırma", "withdrawal": "Çekme", "savMsg0": "Her hedef ilk yatırmayla başlar.", "savMsg1": "Başladın — en zor kısmı hallettin.", "savMsg25": "Yolun dörtte biri. Devam et.", "savMsg50": "Yarısı bitti! Gelecekteki sen teşekkür eder.", "savMsg75": "Dörtte üçü bitti — neredeyse çizgidesin.", "savMsg100": "Hedefi aştın. Sıradaki hedefi belirleme zamanı.", "savMsgGrow": "Büyüyor — hedef belirlemek için aşağıdan bir hedef seç.", "setTitle": "Ayarlar", "setSub": "Uygulamayı kendine göre ayarla.", "colourTitle": "Renk", "colourDesc": "Göz yormayan yumuşak renkler.", "langTitle": "Dil", "appTitle": "Görünüm", "appAuto": "Otomatik", "appLight": "Açık", "appDark": "Koyu", "curTitle": "Para birimi", "curLabel": "Para birimi", "payTitle2": "Maaş günü", "payLabel": "Maaş günü (ayın günü)", "cycleNote": "Bütçe dönemin bir maaş gününden sonraki maaş gününden bir gün öncesine kadar sürer; maaş gününden hemen önce gelen faturalar, onları karşılaması gereken dönemde kalır.", "dataTitle": "Verilerin", "dataText": "Her şey bu telefonda. Ara sıra bir yedek indir; Safari verilerini temizlersen ya da telefon değiştirirsen geri yükleyebilirsin.", "dataNote": "Yedek; girişlerini, ödemelerini, planlarını ve birikimini içeren bir dosyadır — sen paylaşmadıkça telefonundan çıkmaz.", "exportBtn": "Yedeği indir", "importBtn": "Yedeği geri yükle", "themeGreen": "Yeşil", "themeBlue": "Mavi", "themeLavender": "Lavanta", "themePeach": "Şeftali", "themeRose": "Gül", "catGroceries": "Market", "catEatingOut": "Dışarıda yeme", "catTransport": "Ulaşım", "catHousing": "Konut", "catBills": "Faturalar", "catShopping": "Alışveriş", "catEntertainment": "Eğlence", "catHealth": "Sağlık", "catTravel": "Seyahat", "catOtherSpending": "Diğer harcamalar", "catSalary": "Maaş", "catPayback": "Geri ödeme", "catRefund": "İade", "catOtherIncome": "Diğer gelir", "cycleLabel": "Maaş dönemi {start} – {end} · maaş günü {ordinal}.", "safeReserved": "{amount} yaklaşanlar için ayrıldı; bu, gerçekten harcayabileceğin tutar.", "safeFree": "Şu an ayrılan bir şey yok — hepsi harcayabileceğin para.", "dailyLine": "Bu, {date} tarihine kadar günde {amount} demek — {days} gün kaldı.", "dailyLineOne": "Bu, {date} tarihine kadar günde {amount} demek — 1 gün kaldı.", "dailyNone": "Günde harcayacak bir şey kalmadı — ayrılan tutar bakiyeyi karşılıyor.", "trendNone": "Karşılaştırılacak harcama yok — bir tutar ekle, burada görünür.", "trendNoPrev": "Bu dönemde {a} harcadın. Geçen dönem kayıt yok.", "trendLess": "Bu dönemde {a} harcadın, geçen dönemden ({c}) {b} daha az.", "trendMore": "Bu dönemde {a} harcadın, geçen dönemden ({c}) {b} daha fazla.", "emptyUpcomingTitle": "Yaklaşan bir şey yok", "emptyUpcomingText": "Ödemeler sekmesine bir fatura ya da Planlar sekmesine bir plan ekle; burada görünür.", "emptyCatTitle": "Bu dönemde henüz harcama yok", "emptyCatText": "Eklediğin tutarlar burada kategoriye göre gruplanır.", "emptyEntriesTitle": "Henüz giriş yok", "emptyEntriesText": "Alttaki Ekle'ye dokun ve ilk tutarı gir.", "emptyPayTitle": "Ödeme ayarlanmadı", "emptyPayText": "Kira, faturalar ya da kenara para ayırman gereken herhangi bir ödeme ekle.", "emptyPlanTitle": "Henüz taksit planı yok", "emptyPlanText": "Bir kredi, telefon sözleşmesi ya da aylık ödediğin bir şeyi ekle; uygulama her ödemeyi takip eder.", "emptySavTitle": "Henüz birikim hareketi yok", "emptySavText": "Yukarıdan ilk yatırmanı ekle ve toplamın arttığını izle.", "dueOverdue": "Gecikti", "dueToday": "Bugün son gün", "dueIn": "{n} gün kaldı", "dueInOne": "1 gün kaldı", "kindPayment": "Ödeme", "kindInstalment": "Taksit", "edit": "Düzenle", "delete": "Sil", "markPaid": "Ödendi işaretle", "paymentDefault": "Ödeme", "planDefault": "Plan", "instalmentSuffix": " taksidi", "toastAmount": "Sıfırdan büyük bir tutar gir.", "toastIn": "Para girişi eklendi.", "toastOut": "Para çıkışı eklendi.", "toastEntryUpdated": "Giriş güncellendi.", "toastPayAdded": "Ödeme eklendi — artık harcayabileceğin tutarda ayrıldı.", "toastPlanCheck": "Tutar ve ödeme sayısını kontrol et.", "toastPlanAdded": "Plan eklendi — sonraki ödeme harcayabileceğin tutarda ayrıldı.", "toastSavMore": "Bu, şimdiye kadar biriktirdiğinden fazla.", "toastSavAdded": "Birikime eklendi. Harika.", "toastSavOut": "Birikimden çekildi.", "toastGoalSet": "Hedef belirlendi. Hadi al onu.", "toastGoalCleared": "Hedef temizlendi.", "toastBackupDown": "Yedek indirildi.", "toastBackupRestored": "Yedek geri yüklendi.", "toastBackupBad": "Bu bir Bütçe Kontrol yedeği değil — hiçbir şey değişmedi.", "paidToast": "{name} ödendi olarak işaretlendi.", "planDoneToast": "{name} tamamen ödendi!", "planStepToast": "{name} — {a}. ödeme / {b} tamamlandı.", "deletedSuffix": " silindi.", "restored": "{name} geri yüklendi.", "undo": "Geri al", "installedTitle": "Uygulama olarak kuruldu", "phTotal": "örn. 12", "entryWord": "Giriş", "msTitle": "Kilometre Taşları", "msSub": "Hedefe giden yolda küçük zaferler — her biri önemli.", "msReached": "Ulaşıldı", "msToGo": "{amount} kaldı", "msNext": "Sonraki kilometre taşı", "msAdd": "Kilometre taşı ekle", "msEmpty": "Henüz kilometre taşı yok — hedef belirlemek için aşağıdan ekleyin.", "msAllDone": "Tüm kilometre taşlarına ulaşıldı — harika. Daha büyüğünü ekleyin?", "toastMsAdded": "Kilometre taşı eklendi.", "toastMsDel": "Kilometre taşı silindi.", "phMsAmount": "örn. 750", "msCelebrate": "{amount} hedefine ulaştın! 🎉"}, "es": {"tabOverview": "Resumen", "tabAdd": "Añadir", "tabActivity": "Actividad", "tabPayments": "Pagos", "tabPlans": "Planes", "tabSavings": "Ahorros", "tabSettings": "Ajustes", "ovTitle": "Resumen", "ovSub": "Tu dinero de un vistazo.", "safeLabel": "Para gastar", "safeEmpty": "Añade tu primer importe para empezar.", "formula": "Saldo − Reservado = Para gastar", "quickIn": "+ Entrada", "quickOut": "− Salida", "startTitle": "Empieza aquí — 3 pasos", "step1Title": "Fija tu día de pago", "step1Desc": "Elige en Ajustes el día que cobras. Tu presupuesto va de un día de pago al siguiente.", "step2Title": "Añade tus entradas", "step2Desc": "Primero el sueldo y luego lo demás que entra. Eso fija tu saldo.", "step2Btn": "Añadir entrada", "step3Title": "Añade tus facturas", "step3Desc": "El alquiler y las facturas van en la pestaña Pagos, así la app aparta ese dinero por ti.", "step3Btn": "Ir a Pagos", "nextUp": "Próximamente", "comingTitle": "Próximos", "thisCycle": "Este ciclo de pago", "statBalance": "Saldo", "statBalanceHint": "Todo lo que entra menos lo que sale", "statReserved": "Reservado", "statReservedHint": "Apartado para pagos de los próximos 30 días", "statIn": "Entradas", "statInHint": "Este ciclo de pago", "statOut": "Salidas", "statOutHint": "Este ciclo de pago", "settingsCardTitle": "Ajustes", "settingsCardText": "Los colores, el idioma, el día de pago, la moneda y la copia de seguridad están en Ajustes.", "settingsCardBtn": "Abrir Ajustes", "installTitle": "Úsala como una app en iPhone", "installIntro": "Añádela a la pantalla de inicio y se abre a pantalla completa, con su propio icono — sin barra del navegador.", "installStep1": "Abre esta página en Safari", "installStep2": "Toca el botón Compartir", "installStep3": "Toca «Añadir a pantalla de inicio» y luego Añadir", "installStep4": "Abre Control de presupuesto desde la pantalla de inicio", "installedNote": "Estás usando la app de la pantalla de inicio — se abre a pantalla completa desde tu icono.", "savedStrong": "Guardado en este teléfono.", "savedText": "Todo lo que introduces se guarda en este dispositivo, así que sigue aquí cuando cierras la app, la vuelves a abrir o reinicias el teléfono. Solo se pierde si eliminas la app de la pantalla de inicio o borras los datos web de Safari.", "addTitle": "Añadir un importe", "addSub": "Una entrada — la app la archiva y recalcula todo.", "segIn": "Entrada", "segOut": "Salida", "fAmount": "Importe", "fCategory": "Categoría", "fDate": "Fecha", "fNote": "Nota", "optional": "(opcional)", "addAmount": "Añadir importe", "saveChanges": "Guardar cambios", "editNoteText": "Estás editando una entrada — cámbiala abajo y guarda.", "cancel": "Cancelar", "phNote": "p. ej., compra semanal", "actTitle": "Actividad", "actSub": "Adónde fue el dinero, agrupado por categoría en este ciclo de pago.", "catTitle": "Gasto por categoría", "allEntries": "Todas las entradas", "payTitle": "Pagos", "paySub": "Facturas y pagos únicos para los que apartar dinero.", "upPayTitle": "Próximos pagos", "addPayTitle": "Añadir un pago", "pName": "Nombre", "pAmount": "Importe", "pDate": "Fecha límite", "pRepeat": "Se repite", "pCategory": "Categoría", "repeatOnce": "Solo una vez", "repeatMonthly": "Cada mes", "addPaymentBtn": "Añadir pago", "phRent": "p. ej., alquiler", "dueWord": "Vence", "monthly": "Mensual", "once": "Único", "instTitle": "Cuotas", "instSub": "Cosas que pagas mes a mes y cuánto llevas de cada una.", "addPlanTitle": "Añadir un plan de cuotas", "iName": "Nombre", "iAmount": "Importe por pago", "iCategory": "Categoría", "iTotal": "Número de pagos", "iMade": "Ya pagados", "iDate": "Primer pago", "addPlanBtn": "Añadir plan", "phPlan": "p. ej., teléfono, préstamo, billetes", "markNext": "Marcar el próximo pago como pagado", "planAll": "Los {n} pagos están hechos.", "planNext": "Pago {a} de {b} · próximo {date}", "paidSoFar": "Pagado hasta ahora", "stillToPay": "Queda por pagar", "perMonth": "/mes", "paidOff": "Pagado", "savTitle": "Ahorros", "savSub": "Míralo crecer — cada depósito cuenta.", "savedSoFar": "Ahorrado hasta ahora", "moveTitle": "Mover dinero", "sAmount": "Importe", "sDate": "Fecha", "sNote": "Nota", "addSavBtn": "Añadir a ahorros", "takeOutBtn": "Retirar", "goalTitle": "Meta de ahorro", "gAmount": "Importe de la meta", "setGoalBtn": "Fijar meta", "histTitle": "Historial", "phSavNote": "p. ej., ahorro del día de pago", "phGoal": "p. ej., 1000", "noGoal": "Aún no hay meta.", "goalLine": "{total} de {goal} de meta · {pct} % conseguido", "goalReached": " — ¡meta alcanzada!", "goalToGo": " · quedan {amount}.", "deposit": "Depósito", "withdrawal": "Retiro", "savMsg0": "Toda meta empieza con el primer depósito.", "savMsg1": "Ya empezaste — lo más difícil está hecho.", "savMsg25": "Una cuarta parte del camino. Sigue así.", "savMsg50": "¡A mitad! Tu yo futuro te lo agradece.", "savMsg75": "Tres cuartas partes — casi en la meta.", "savMsg100": "Meta superada. Hora de fijar la siguiente.", "savMsgGrow": "Está creciendo — fija una meta abajo para tener un objetivo.", "setTitle": "Ajustes", "setSub": "Haz la app tuya.", "colourTitle": "Color", "colourDesc": "Colores suaves, agradables a la vista.", "langTitle": "Idioma", "appTitle": "Aspecto", "appAuto": "Automático", "appLight": "Claro", "appDark": "Oscuro", "curTitle": "Moneda", "curLabel": "Moneda", "payTitle2": "Día de pago", "payLabel": "Día de pago (día del mes)", "cycleNote": "Tu ciclo de presupuesto va de un día de pago al día anterior al siguiente, así las facturas que llegan justo antes del día de pago quedan en el ciclo que debe cubrirlas.", "dataTitle": "Tus datos", "dataText": "Todo vive en este teléfono. Descarga una copia de seguridad de vez en cuando, así puedes restaurarla si borras los datos de Safari o cambias de teléfono.", "dataNote": "La copia es un archivo con tus entradas, pagos, planes y ahorros — nada sale de tu teléfono a menos que compartas ese archivo.", "exportBtn": "Descargar copia", "importBtn": "Restaurar copia", "themeGreen": "Verde", "themeBlue": "Azul", "themeLavender": "Lavanda", "themePeach": "Melocotón", "themeRose": "Rosa", "catGroceries": "Supermercado", "catEatingOut": "Comer fuera", "catTransport": "Transporte", "catHousing": "Vivienda", "catBills": "Facturas", "catShopping": "Compras", "catEntertainment": "Entretenimiento", "catHealth": "Salud", "catTravel": "Viajes", "catOtherSpending": "Otros gastos", "catSalary": "Sueldo", "catPayback": "Devolución", "catRefund": "Reembolso", "catOtherIncome": "Otros ingresos", "cycleLabel": "Ciclo de pago {start} – {end} · el día de pago es el {ordinal}.", "safeReserved": "{amount} está reservado para lo que viene, así que esto es lo que de verdad puedes gastar.", "safeFree": "Nada reservado ahora mismo — todo es tuyo para gastar.", "dailyLine": "Eso son {amount} al día hasta el {date} — quedan {days} días.", "dailyLineOne": "Eso son {amount} al día hasta el {date} — queda 1 día.", "dailyNone": "No queda nada para gastar al día — lo reservado cubre el saldo.", "trendNone": "Aún no hay gasto para comparar — añade un importe y aparecerá aquí.", "trendNoPrev": "Gastaste {a} este ciclo. No hay nada registrado el ciclo pasado.", "trendLess": "Gastaste {a} este ciclo, {b} menos que el ciclo pasado ({c}).", "trendMore": "Gastaste {a} este ciclo, {b} más que el ciclo pasado ({c}).", "emptyUpcomingTitle": "Nada próximamente", "emptyUpcomingText": "Añade una factura en la pestaña Pagos o un plan en la pestaña Planes y aparecerá aquí.", "emptyCatTitle": "Aún no hay gasto este ciclo", "emptyCatText": "Los importes que añadas se agruparán aquí por categoría.", "emptyEntriesTitle": "Aún no hay entradas", "emptyEntriesText": "Toca Añadir abajo e introduce tu primer importe.", "emptyPayTitle": "No hay pagos configurados", "emptyPayText": "Añade el alquiler, las facturas o cualquier pago para el que necesites apartar dinero.", "emptyPlanTitle": "Aún no hay planes de cuotas", "emptyPlanText": "Añade un préstamo, un contrato de teléfono o cualquier cosa que pagues mensualmente y la app seguirá cada pago.", "emptySavTitle": "Aún no hay movimientos de ahorro", "emptySavText": "Añade tu primer depósito arriba y mira cómo sube el total.", "dueOverdue": "Atrasado", "dueToday": "Vence hoy", "dueIn": "Vence en {n} días", "dueInOne": "Vence en 1 día", "kindPayment": "Pago", "kindInstalment": "Cuota", "edit": "Editar", "delete": "Eliminar", "markPaid": "Marcar pagado", "paymentDefault": "Pago", "planDefault": "Plan", "instalmentSuffix": " cuota", "toastAmount": "Introduce un importe mayor que cero.", "toastIn": "Entrada añadida.", "toastOut": "Salida añadida.", "toastEntryUpdated": "Entrada actualizada.", "toastPayAdded": "Pago añadido — ya está reservado en tu saldo para gastar.", "toastPlanCheck": "Revisa el importe y el número de pagos.", "toastPlanAdded": "Plan añadido — el próximo pago está reservado en tu saldo para gastar.", "toastSavMore": "Eso es más de lo que has ahorrado hasta ahora.", "toastSavAdded": "Añadido a ahorros. Muy bien.", "toastSavOut": "Retirado de ahorros.", "toastGoalSet": "Meta fijada. A por ella.", "toastGoalCleared": "Meta borrada.", "toastBackupDown": "Copia descargada.", "toastBackupRestored": "Copia restaurada.", "toastBackupBad": "Ese archivo no es una copia de Control de presupuesto — no ha cambiado nada.", "paidToast": "{name} marcado como pagado.", "planDoneToast": "¡{name} está totalmente pagado!", "planStepToast": "{name} — pago {a} de {b} hecho.", "deletedSuffix": " eliminado.", "restored": "{name} restaurado.", "undo": "Deshacer", "installedTitle": "Instalada como app", "phTotal": "p. ej., 12", "entryWord": "Entrada", "msTitle": "Hitos", "msSub": "Pequeños logros camino a tu meta — cada uno cuenta.", "msReached": "Alcanzado", "msToGo": "faltan {amount}", "msNext": "Próximo hito", "msAdd": "Añadir hito", "msEmpty": "Aún no hay hitos — añade uno abajo para tener un objetivo.", "msAllDone": "¡Todos los hitos alcanzados — increíble! ¿Añades uno mayor?", "toastMsAdded": "Hito añadido.", "toastMsDel": "Hito eliminado.", "phMsAmount": "p. ej. 750", "msCelebrate": "¡Meta de {amount} alcanzada! 🎉"}, "pt": {"tabOverview": "Resumo", "tabAdd": "Adicionar", "tabActivity": "Atividade", "tabPayments": "Pagamentos", "tabPlans": "Planos", "tabSavings": "Poupança", "tabSettings": "Definições", "ovTitle": "Resumo", "ovSub": "O teu dinheiro num relance.", "safeLabel": "Para gastar", "safeEmpty": "Adiciona o teu primeiro valor para começar.", "formula": "Saldo − Reservado = Para gastar", "quickIn": "+ Entrada", "quickOut": "− Saída", "startTitle": "Começa aqui — 3 passos", "step1Title": "Define o teu dia de pagamento", "step1Desc": "Escolhe em Definições o dia em que recebes. O teu orçamento vai de um dia de pagamento ao seguinte.", "step2Title": "Adiciona as tuas entradas", "step2Desc": "Primeiro o salário e depois o resto que entra. Isso define o teu saldo.", "step2Btn": "Adicionar entrada", "step3Title": "Adiciona as tuas faturas", "step3Desc": "A renda e as faturas vão para o separador Pagamentos, e a app reserva esse dinheiro por ti.", "step3Btn": "Ir para Pagamentos", "nextUp": "A seguir", "comingTitle": "Próximos", "thisCycle": "Este ciclo de pagamento", "statBalance": "Saldo", "statBalanceHint": "Tudo o que entra menos o que sai", "statReserved": "Reservado", "statReservedHint": "Reservado para pagamentos dos próximos 30 dias", "statIn": "Entradas", "statInHint": "Este ciclo de pagamento", "statOut": "Saídas", "statOutHint": "Este ciclo de pagamento", "settingsCardTitle": "Definições", "settingsCardText": "As cores, o idioma, o dia de pagamento, a moeda e a cópia de segurança estão em Definições.", "settingsCardBtn": "Abrir Definições", "installTitle": "Usa como uma app no iPhone", "installIntro": "Adiciona ao ecrã principal e abre em ecrã inteiro, com o seu próprio ícone — sem barra do navegador.", "installStep1": "Abre esta página no Safari", "installStep2": "Toca no botão Partilhar", "installStep3": "Toca em «Adicionar ao Ecrã Principal» e depois em Adicionar", "installStep4": "Abre Controlo de Orçamento no ecrã principal", "installedNote": "Estás a usar a app do ecrã principal — abre em ecrã inteiro a partir do teu ícone.", "savedStrong": "Guardado neste telefone.", "savedText": "Tudo o que introduces fica guardado neste dispositivo, por isso continua aqui quando fechas a app, a voltas a abrir ou reinicias o telefone. Só se perde se eliminares a app do ecrã principal ou limpares os dados web do Safari.", "addTitle": "Adicionar um valor", "addSub": "Uma entrada — a app arquiva-a e recalcula tudo.", "segIn": "Entrada", "segOut": "Saída", "fAmount": "Valor", "fCategory": "Categoria", "fDate": "Data", "fNote": "Nota", "optional": "(opcional)", "addAmount": "Adicionar valor", "saveChanges": "Guardar alterações", "editNoteText": "Estás a editar uma entrada — altera-a abaixo e guarda.", "cancel": "Cancelar", "phNote": "p. ex., compras semanais", "actTitle": "Atividade", "actSub": "Para onde foi o dinheiro, agrupado por categoria neste ciclo de pagamento.", "catTitle": "Despesa por categoria", "allEntries": "Todas as entradas", "payTitle": "Pagamentos", "paySub": "Faturas e pagamentos únicos para os quais reservar dinheiro.", "upPayTitle": "Próximos pagamentos", "addPayTitle": "Adicionar um pagamento", "pName": "Nome", "pAmount": "Valor", "pDate": "Data limite", "pRepeat": "Repete", "pCategory": "Categoria", "repeatOnce": "Só uma vez", "repeatMonthly": "Todos os meses", "addPaymentBtn": "Adicionar pagamento", "phRent": "p. ex., renda", "dueWord": "Vence", "monthly": "Mensal", "once": "Único", "instTitle": "Prestações", "instSub": "Coisas que pagas mês a mês e o teu progresso em cada uma.", "addPlanTitle": "Adicionar um plano de prestações", "iName": "Nome", "iAmount": "Valor por pagamento", "iCategory": "Categoria", "iTotal": "Número de pagamentos", "iMade": "Já pagos", "iDate": "Primeiro pagamento", "addPlanBtn": "Adicionar plano", "phPlan": "p. ex., telefone, empréstimo, bilhetes", "markNext": "Marcar o próximo pagamento como pago", "planAll": "Todos os {n} pagamentos feitos.", "planNext": "Pagamento {a} de {b} · próximo {date}", "paidSoFar": "Pago até agora", "stillToPay": "Falta pagar", "perMonth": "/mês", "paidOff": "Pago", "savTitle": "Poupança", "savSub": "Vê-a crescer — cada depósito conta.", "savedSoFar": "Poupado até agora", "moveTitle": "Mover dinheiro", "sAmount": "Valor", "sDate": "Data", "sNote": "Nota", "addSavBtn": "Adicionar à poupança", "takeOutBtn": "Levantar", "goalTitle": "Meta de poupança", "gAmount": "Valor da meta", "setGoalBtn": "Definir meta", "histTitle": "Histórico", "phSavNote": "p. ex., poupança do dia de pagamento", "phGoal": "p. ex., 1000", "noGoal": "Ainda sem meta.", "goalLine": "{total} de {goal} da meta · {pct}% atingido", "goalReached": " — meta atingida!", "goalToGo": " · faltam {amount}.", "deposit": "Depósito", "withdrawal": "Levantamento", "savMsg0": "Toda a meta começa com o primeiro depósito.", "savMsg1": "Já começaste — a parte mais difícil está feita.", "savMsg25": "Um quarto do caminho. Continua.", "savMsg50": "A meio! O teu eu futuro agradece.", "savMsg75": "Três quartos — quase lá.", "savMsg100": "Meta superada. Hora de definir a próxima.", "savMsgGrow": "Está a crescer — define uma meta abaixo para teres um objetivo.", "setTitle": "Definições", "setSub": "Faz a app à tua medida.", "colourTitle": "Cor", "colourDesc": "Cores suaves, agradáveis aos olhos.", "langTitle": "Idioma", "appTitle": "Aspeto", "appAuto": "Automático", "appLight": "Claro", "appDark": "Escuro", "curTitle": "Moeda", "curLabel": "Moeda", "payTitle2": "Dia de pagamento", "payLabel": "Dia de pagamento (dia do mês)", "cycleNote": "O teu ciclo de orçamento vai de um dia de pagamento até ao dia anterior ao seguinte, por isso as faturas que chegam mesmo antes do dia de pagamento ficam no ciclo que tem de as cobrir.", "dataTitle": "Os teus dados", "dataText": "Tudo vive neste telefone. Descarrega uma cópia de segurança de vez em quando, para a poderes restaurar se limpares os dados do Safari ou mudares de telefone.", "dataNote": "A cópia é um ficheiro com as tuas entradas, pagamentos, planos e poupanças — nada sai do teu telefone a menos que partilhes esse ficheiro.", "exportBtn": "Descarregar cópia", "importBtn": "Restaurar cópia", "themeGreen": "Verde", "themeBlue": "Azul", "themeLavender": "Lavanda", "themePeach": "Pêssego", "themeRose": "Rosa", "catGroceries": "Supermercado", "catEatingOut": "Comer fora", "catTransport": "Transporte", "catHousing": "Habitação", "catBills": "Faturas", "catShopping": "Compras", "catEntertainment": "Lazer", "catHealth": "Saúde", "catTravel": "Viagens", "catOtherSpending": "Outras despesas", "catSalary": "Salário", "catPayback": "Reembolso", "catRefund": "Devolução", "catOtherIncome": "Outros rendimentos", "cycleLabel": "Ciclo de pagamento {start} – {end} · o dia de pagamento é {ordinal}.", "safeReserved": "{amount} está reservado para o que aí vem, por isso isto é o que realmente podes gastar.", "safeFree": "Nada reservado agora — tudo isto é teu para gastar.", "dailyLine": "São {amount} por dia até {date} — faltam {days} dias.", "dailyLineOne": "São {amount} por dia até {date} — falta 1 dia.", "dailyNone": "Não sobra nada para gastar por dia — o valor reservado cobre o saldo.", "trendNone": "Ainda não há despesa para comparar — adiciona um valor e aparece aqui.", "trendNoPrev": "Gastaste {a} neste ciclo. Nada registado no ciclo passado.", "trendLess": "Gastaste {a} neste ciclo, {b} menos do que no ciclo passado ({c}).", "trendMore": "Gastaste {a} neste ciclo, {b} mais do que no ciclo passado ({c}).", "emptyUpcomingTitle": "Nada a seguir", "emptyUpcomingText": "Adiciona uma fatura no separador Pagamentos ou um plano no separador Planos e aparece aqui.", "emptyCatTitle": "Ainda não há despesa neste ciclo", "emptyCatText": "Os valores que adicionares são agrupados aqui por categoria.", "emptyEntriesTitle": "Ainda não há entradas", "emptyEntriesText": "Toca em Adicionar abaixo e introduz o teu primeiro valor.", "emptyPayTitle": "Nenhum pagamento definido", "emptyPayText": "Adiciona a renda, as faturas ou qualquer pagamento para o qual precises de reservar dinheiro.", "emptyPlanTitle": "Ainda não há planos de prestações", "emptyPlanText": "Adiciona um empréstimo, um contrato de telefone ou qualquer coisa que pagues mensalmente e a app acompanha cada pagamento.", "emptySavTitle": "Ainda não há movimentos de poupança", "emptySavText": "Adiciona o teu primeiro depósito acima e vê o total a subir.", "dueOverdue": "Atrasado", "dueToday": "Vence hoje", "dueIn": "Vence em {n} dias", "dueInOne": "Vence em 1 dia", "kindPayment": "Pagamento", "kindInstalment": "Prestação", "edit": "Editar", "delete": "Eliminar", "markPaid": "Marcar como pago", "paymentDefault": "Pagamento", "planDefault": "Plano", "instalmentSuffix": " prestação", "toastAmount": "Introduz um valor acima de zero.", "toastIn": "Entrada adicionada.", "toastOut": "Saída adicionada.", "toastEntryUpdated": "Entrada atualizada.", "toastPayAdded": "Pagamento adicionado — agora está reservado no teu saldo para gastar.", "toastPlanCheck": "Verifica o valor e o número de pagamentos.", "toastPlanAdded": "Plano adicionado — o próximo pagamento está reservado no teu saldo para gastar.", "toastSavMore": "Isso é mais do que poupaste até agora.", "toastSavAdded": "Adicionado à poupança. Muito bem.", "toastSavOut": "Retirado da poupança.", "toastGoalSet": "Meta definida. Vai atrás dela.", "toastGoalCleared": "Meta apagada.", "toastBackupDown": "Cópia descarregada.", "toastBackupRestored": "Cópia restaurada.", "toastBackupBad": "Esse ficheiro não é uma cópia do Controlo de Orçamento — nada mudou.", "paidToast": "{name} marcado como pago.", "planDoneToast": "{name} está totalmente pago!", "planStepToast": "{name} — pagamento {a} de {b} feito.", "deletedSuffix": " eliminado.", "restored": "{name} restaurado.", "undo": "Anular", "installedTitle": "Instalada como app", "phTotal": "p. ex., 12", "entryWord": "Entrada", "msTitle": "Marcos", "msSub": "Pequenas vitórias a caminho da tua meta — cada uma conta.", "msReached": "Alcançado", "msToGo": "faltam {amount}", "msNext": "Próximo marco", "msAdd": "Adicionar marco", "msEmpty": "Ainda não há marcos — adiciona um abaixo para teres um objetivo.", "msAllDone": "Todos os marcos alcançados — incrível! Queres adicionar um maior?", "toastMsAdded": "Marco adicionado.", "toastMsDel": "Marco eliminado.", "phMsAmount": "ex.: 750", "msCelebrate": "Meta de {amount} atingida! 🎉"}, "ar": {"tabOverview": "نظرة عامة", "tabAdd": "إضافة", "tabActivity": "النشاط", "tabPayments": "المدفوعات", "tabPlans": "الخطط", "tabSavings": "الادخار", "tabSettings": "الإعدادات", "ovTitle": "نظرة عامة", "ovSub": "أموالك في لمحة.", "safeLabel": "المبلغ الآمن للإنفاق", "safeEmpty": "أضف أول مبلغ للبدء.", "formula": "الرصيد − المحجوز = المبلغ الآمن للإنفاق", "quickIn": "+ دخل", "startTitle": "ابدأ هنا — ٣ خطوات", "step1Title": "حدّد يوم الراتب", "step1Desc": "اختر من الإعدادات اليوم الذي تستلم فيه راتبك. تمتد ميزانيتك من يوم راتب إلى يوم الراتب التالي.", "step2Title": "أضف دخلك", "step2Desc": "ابدأ بالراتب، ثم أي مبالغ أخرى تصل. هذا يحدد رصيدك.", "step2Btn": "أضف دخلاً", "step3Title": "أضف فواتيرك", "step3Desc": "أضف الإيجار والفواتير في تبويب المدفوعات، وسيخصص التطبيق ذلك المال لك.", "step3Btn": "الانتقال إلى المدفوعات", "nextUp": "القادم", "comingTitle": "القادم", "thisCycle": "دورة الراتب هذه", "statBalance": "الرصيد", "statBalanceHint": "كل ما دخل ناقص كل ما خرج", "statReserved": "المحجوز", "statReservedHint": "مخصص للمدفوعات المستحقة خلال ٣٠ يومًا", "statIn": "الدخل", "statInHint": "دورة الراتب هذه", "statOut": "المصروف", "statOutHint": "دورة الراتب هذه", "settingsCardTitle": "الإعدادات", "settingsCardText": "الألوان واللغة ويوم الراتب والعملة والنسخة الاحتياطية كلها في الإعدادات.", "settingsCardBtn": "فتح الإعدادات", "installTitle": "استخدمه كتطبيق على iPhone", "installIntro": "أضفه إلى الشاشة الرئيسية وسيفتح بملء الشاشة بأيقونته الخاصة — بدون شريط المتصفح.", "installStep1": "افتح هذه الصفحة في Safari", "installStep2": "اضغط زر المشاركة", "installStep3": "اضغط «إضافة إلى الشاشة الرئيسية» ثم «إضافة»", "installStep4": "افتح «التحكم في الميزانية» من الشاشة الرئيسية", "installedNote": "أنت تستخدم تطبيق الشاشة الرئيسية — يفتح بملء الشاشة من أيقونتك.", "savedStrong": "محفوظ على هذا الهاتف.", "savedText": "كل ما تدخله يُحفظ على هذا الجهاز، فيبقى موجودًا عند إغلاق التطبيق وإعادة فتحه أو إعادة تشغيل الهاتف. يُفقد فقط إذا حذفت تطبيق الشاشة الرئيسية أو مسحت بيانات موقع Safari.", "addTitle": "إضافة مبلغ", "addSub": "إدخال واحد — يصنّفه التطبيق ويعيد حساب كل شيء.", "segIn": "دخل", "segOut": "مصروف", "fAmount": "المبلغ", "fCategory": "الفئة", "fDate": "التاريخ", "fNote": "ملاحظة", "optional": "(اختياري)", "addAmount": "إضافة المبلغ", "saveChanges": "حفظ التغييرات", "editNoteText": "أنت تعدّل إدخالاً — غيّره أدناه ثم احفظ.", "cancel": "إلغاء", "phNote": "مثال: تسوق أسبوعي", "actTitle": "النشاط", "actSub": "أين ذهب المال، مجمّعًا حسب الفئة في دورة الراتب هذه.", "catTitle": "المصروف حسب الفئة", "allEntries": "كل الإدخالات", "payTitle": "المدفوعات", "paySub": "فواتير ومدفوعات لمرة واحدة تحتاج إلى تخصيص مال لها.", "upPayTitle": "المدفوعات القادمة", "addPayTitle": "إضافة دفعة", "pName": "الاسم", "pAmount": "المبلغ", "pDate": "تاريخ الاستحقاق", "pRepeat": "التكرار", "pCategory": "الفئة", "repeatOnce": "مرة واحدة فقط", "repeatMonthly": "كل شهر", "addPaymentBtn": "إضافة دفعة", "phRent": "مثال: الإيجار", "dueWord": "يستحق", "monthly": "شهري", "instTitle": "الأقساط", "instSub": "أشياء تسددها شهرًا بعد شهر، ومدى تقدمك في كل منها.", "addPlanTitle": "إضافة خطة أقساط", "iName": "الاسم", "iAmount": "المبلغ لكل دفعة", "iCategory": "الفئة", "iTotal": "عدد الدفعات", "iMade": "المدفوع", "iDate": "تاريخ أول دفعة", "addPlanBtn": "إضافة خطة", "phPlan": "مثال: هاتف، قرض، تذاكر عطلة", "markNext": "تمييز الدفعة التالية كمدفوعة", "planAll": "تم سداد جميع الدفعات البالغ عددها {n}.", "planNext": "الدفعة {a} من {b} · التالية في {date}", "paidSoFar": "المسدد حتى الآن", "stillToPay": "المتبقي", "perMonth": "/شهر", "paidOff": "تم السداد", "savTitle": "الادخار", "savSub": "شاهد نموّه — كل إيداع مهم.", "savedSoFar": "المدخر حتى الآن", "moveTitle": "تحويل المال", "sAmount": "المبلغ", "sDate": "التاريخ", "sNote": "ملاحظة", "addSavBtn": "إضافة إلى الادخار", "takeOutBtn": "سحب", "goalTitle": "هدف الادخار", "gAmount": "مبلغ الهدف", "setGoalBtn": "تعيين الهدف", "histTitle": "السجل", "phSavNote": "مثال: ادخار يوم الراتب", "phGoal": "مثال: 1000", "noGoal": "لم يتم تعيين هدف بعد.", "goalLine": "{total} من هدف {goal} · {pct}٪ مكتمل", "goalReached": " — تم تحقيق الهدف!", "goalToGo": " · تبقى {amount}.", "deposit": "إيداع", "withdrawal": "سحب", "savMsg0": "كل هدف يبدأ بالإيداع الأول.", "savMsg1": "لقد بدأت — أصعب جزء تم.", "savMsg25": "ربع الطريق. واصل.", "savMsg50": "النصف! نسختك المستقبلية تشكرك.", "savMsg75": "ثلاثة أرباع — اقتربت من النهاية.", "savMsg100": "تم تجاوز الهدف. حان وقت تحديد الهدف التالي.", "savMsgGrow": "إنه ينمو — حدّد هدفًا أدناه لتسعى إليه.", "setTitle": "الإعدادات", "setSub": "اجعل التطبيق على ذوقك.", "colourTitle": "اللون", "colourDesc": "ألوان هادئة مريحة للعين.", "langTitle": "اللغة", "appTitle": "المظهر", "appAuto": "تلقائي", "appLight": "فاتح", "appDark": "داكن", "curTitle": "العملة", "curLabel": "العملة", "payTitle2": "يوم الراتب", "payLabel": "يوم الراتب (يوم الشهر)", "cycleNote": "تمتد دورة ميزانيتك من يوم راتب إلى اليوم السابق ليوم الراتب التالي، فتبقى الفواتير التي تأتي قبل يوم الراتب مباشرة في الدورة التي يجب أن تغطيها.", "dataTitle": "بياناتك", "dataText": "كل شيء موجود على هذا الهاتف. نزّل نسخة احتياطية من حين لآخر لتستطيع استعادتها إذا مسحت بيانات Safari أو غيّرت الهاتف.", "dataNote": "النسخة الاحتياطية ملف يحتوي على إدخالاتك ومدفوعاتك وخططك ومدخراتك — لا يغادر هاتفك إلا إذا شاركته بنفسك.", "exportBtn": "تنزيل النسخة الاحتياطية", "importBtn": "استعادة النسخة الاحتياطية", "themeGreen": "أخضر", "themeBlue": "أزرق", "themeLavender": "لافندر", "themePeach": "خوخي", "themeRose": "وردي", "catGroceries": "البقالة", "catEatingOut": "الأكل خارجًا", "catTransport": "المواصلات", "catHousing": "السكن", "catBills": "الفواتير", "catShopping": "التسوق", "catEntertainment": "الترفيه", "catHealth": "الصحة", "catTravel": "السفر", "catOtherSpending": "مصروفات أخرى", "catSalary": "الراتب", "catPayback": "مبلغ مسترد", "catRefund": "استرداد", "catOtherIncome": "دخل آخر", "cycleLabel": "دورة الراتب {start} – {end} · يوم الراتب هو {ordinal}.", "safeReserved": "{amount} محجوز لما هو قادم، فهذا ما يمكنك إنفاقه فعلاً.", "safeFree": "لا شيء محجوز الآن — كل هذا يمكنك إنفاقه.", "dailyLine": "هذا يعني {amount} في اليوم حتى {date} — تبقى {days} أيام.", "dailyLineOne": "هذا يعني {amount} في اليوم حتى {date} — تبقى يوم واحد.", "dailyNone": "لا يتبقى شيء لإنفاقه يوميًا — المبلغ المحجوز يغطي الرصيد.", "trendNone": "لا مصروف للمقارنة بعد — أضف مبلغًا وسيظهر هنا.", "trendNoPrev": "أنفقت {a} في هذه الدورة. لا شيء مسجل في الدورة الماضية.", "trendLess": "أنفقت {a} في هذه الدورة، أي {b} أقل من الدورة الماضية ({c}).", "trendMore": "أنفقت {a} في هذه الدورة، أي {b} أكثر من الدورة الماضية ({c}).", "emptyUpcomingTitle": "لا شيء قادم", "emptyUpcomingText": "أضف فاتورة في تبويب المدفوعات أو خطة في تبويب الخطط وستظهر هنا.", "emptyCatTitle": "لا مصروف بعد في هذه الدورة", "emptyCatText": "المبالغ التي تضيفها ستُجمّع هنا حسب الفئة.", "emptyEntriesTitle": "لا إدخالات بعد", "emptyEntriesText": "اضغط «إضافة» أدناه وأدخل أول مبلغ.", "emptyPayTitle": "لم يتم إعداد مدفوعات", "emptyPayText": "أضف الإيجار أو الفواتير أو أي دفعة تحتاج إلى تخصيص مال لها.", "emptyPlanTitle": "لا خطط أقساط بعد", "emptyPlanText": "أضف قرضًا أو عقد هاتف أو أي شيء تدفعه شهريًا وسيتتبع التطبيق كل دفعة.", "emptySavTitle": "لا حركات ادخار بعد", "emptySavText": "أضف أول إيداع أعلاه وشاهد المجموع ينمو.", "dueOverdue": "متأخر", "dueToday": "يستحق اليوم", "dueIn": "يستحق خلال {n} أيام", "dueInOne": "يستحق خلال يوم واحد", "kindPayment": "دفعة", "kindInstalment": "قسط", "edit": "تعديل", "delete": "حذف", "markPaid": "تمييز كمدفوعة", "paymentDefault": "دفعة", "planDefault": "خطة", "instalmentSuffix": " قسط", "toastAmount": "أدخل مبلغًا أكبر من صفر.", "toastIn": "تمت إضافة الدخل.", "toastOut": "تمت إضافة المصروف.", "toastEntryUpdated": "تم تحديث الإدخال.", "toastPayAdded": "تمت إضافة الدفعة — أصبحت محجوزة في مبلغك الآمن للإنفاق.", "toastPlanCheck": "تحقق من المبلغ وعدد الدفعات.", "toastPlanAdded": "تمت إضافة الخطة — الدفعة التالية محجوزة في مبلغك الآمن للإنفاق.", "toastSavMore": "هذا أكثر مما ادخرته حتى الآن.", "toastSavAdded": "تمت الإضافة إلى الادخار. أحسنت.", "toastSavOut": "تم السحب من الادخار.", "toastGoalSet": "تم تعيين الهدف. هيّا حققه.", "toastGoalCleared": "تم مسح الهدف.", "toastBackupDown": "تم تنزيل النسخة الاحتياطية.", "toastBackupRestored": "تمت استعادة النسخة الاحتياطية.", "toastBackupBad": "هذا الملف ليس نسخة احتياطية من «التحكم في الميزانية» — لم يتغير شيء.", "paidToast": "تم تمييز {name} كمدفوعة.", "planDoneToast": "تم سداد {name} بالكامل!", "planStepToast": "{name} — الدفعة {a} من {b} تمت.", "deletedSuffix": " تم حذفه.", "restored": "تمت استعادة {name}.", "undo": "تراجع", "installedTitle": "مثبّت كتطبيق", "quickOut": "− مصروف", "once": "لمرة واحدة", "phTotal": "مثال: 12", "entryWord": "إدخال", "msTitle": "معالم", "msSub": "انتصارات صغيرة في طريقك إلى هدفك — كل واحد منها مهم.", "msReached": "تم الوصول إليه", "msToGo": "تبقّى {amount}", "msNext": "المعلم التالي", "msAdd": "إضافة معلم", "msEmpty": "لا توجد معالم بعد — أضف واحداً أدناه ليكون لديك هدف.", "msAllDone": "تم الوصول إلى جميع المعالم — رائع! هل تضيف معلماً أكبر؟", "toastMsAdded": "تمت إضافة المعلم.", "toastMsDel": "تم حذف المعلم.", "phMsAmount": "مثال: 750", "msCelebrate": "تم الوصول إلى هدف {amount}! 🎉"}};
+      function t(key, vars) {
+        var d = I18N[state.language] || I18N.en;
+        var str = (d && d[key] != null) ? d[key] : (I18N.en[key] != null ? I18N.en[key] : key);
+        if (vars) { Object.keys(vars).forEach(function (k) { str = str.split("{" + k + "}").join(vars[k]); }); }
+        return str;
+      }
+      function catLabel(c) {
+        var key = CAT_KEYS[c];
+        if (!key) return c;
+        var d = I18N[state.language] || I18N.en;
+        return d[key] || I18N.en[key] || c;
+      }
+      function kindLabel(k) { return k === "Instalment" ? t("kindInstalment") : t("kindPayment"); }
+      function localeDate(d, opts) {
+        try { return d.toLocaleDateString(LOCALES[state.language] || "en-GB", opts); }
+        catch (e) { return d.toLocaleDateString("en-GB", opts); }
+      }
+      function applyTheme() {
+        document.documentElement.dataset.theme = state.theme;
+        document.querySelectorAll("[data-theme-pick]").forEach(function (b) {
+          b.classList.toggle("selected", b.getAttribute("data-theme-pick") === state.theme);
+        });
+      }
+      function applyAppearance() {
+        document.documentElement.dataset.appearance = state.appearance;
+        document.querySelectorAll("[data-appearance-pick]").forEach(function (b) {
+          b.classList.toggle("on", b.getAttribute("data-appearance-pick") === state.appearance);
+        });
+      }
+      function applyLanguage() {
+        var root = document.documentElement;
+        root.lang = state.language;
+        root.dir = state.language === "ar" ? "rtl" : "ltr";
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          el.textContent = t(el.getAttribute("data-i18n"));
+        });
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+          el.placeholder = t(el.getAttribute("data-i18n-placeholder"));
+        });
+        document.querySelectorAll("[data-lang-pick]").forEach(function (b) {
+          b.classList.toggle("selected", b.getAttribute("data-lang-pick") === state.language);
+        });
+        fillCategories();
+        fillOutCategories();
+        $("entrySubmit").textContent = editingId ? t("saveChanges") : t("addAmount");
+        render();
+        // Keep the installed-app title when running standalone.
+        try {
+          if (window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true) {
+            $("installTitle").textContent = t("installedTitle");
+            $("installSteps").style.display = "none";
+            $("installedNote").style.display = "";
+          }
+        } catch (e) {}
+      }
+      function setTheme(name) { if (THEMES.indexOf(name) === -1) return; state.theme = name; applyTheme(); saveState(); }
+      function setLanguage(code) { if (LANGS.indexOf(code) === -1) return; state.language = code; applyLanguage(); saveState(); }
+      function setAppearance(mode) { if (APPEARANCES.indexOf(mode) === -1) return; state.appearance = mode; applyAppearance(); saveState(); }
+      // Milestones are fixed for everyone: 100, 250, 500, 1000, 2500, 5000.
+      // People cannot add or remove milestones; they set their own savings target instead.
+      var DEFAULT_MILESTONES = [100, 250, 500, 1000, 2500, 5000];
+      var state = {
+        entries: [],      // {id, type:'in'|'out', amount, category, date, note}
+        payments: [],     // {id, name, amount, date, repeat, category}
+        plans: [],        // {id, name, amount, total, made, firstDate, category}
+        savings: [],      // {id, amount (+ deposit / - withdrawal), date, note}
+        goal: 0,
+        currency: "EUR",
+        payday: 28,
+        entryType: "out",
+        theme: "green",
+        language: "en",
+        appearance: "auto",
+        milestones: [100, 250, 500, 1000, 2500, 5000]
+      };
+      var uid = 1;
+      var editingId = null;   // entry being edited, or null for a new entry
+      var lastDeleted = null; // {list, item} kept briefly so a delete can be undone
+      var undoTimer = null;
+      function nextId() { return uid++; }
+      function saveState() {
+        try {
+          var data = {
+            entries: state.entries,
+            payments: state.payments,
+            plans: state.plans,
+            savings: state.savings,
+            goal: state.goal,
+            milestones: state.milestones,
+            currency: state.currency,
+            payday: state.payday,
+            entryType: state.entryType,
+            theme: state.theme,
+            language: state.language,
+            appearance: state.appearance,
+            uid: uid
+          };
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) { /* storage unavailable (e.g. private browsing) — keep working in memory */ }
+      }
+      function loadState() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (!data || typeof data !== "object") return;
+          if (Array.isArray(data.entries)) state.entries = data.entries;
+          if (Array.isArray(data.payments)) state.payments = data.payments;
+          if (Array.isArray(data.plans)) state.plans = data.plans;
+          if (Array.isArray(data.savings)) state.savings = data.savings;
+          if (typeof data.goal === "number" && data.goal >= 0) state.goal = data.goal;
+          state.milestones = DEFAULT_MILESTONES.slice();
+          if (typeof data.currency === "string" && data.currency) state.currency = data.currency;
+          if (typeof data.payday === "number" && data.payday >= 1 && data.payday <= 28) state.payday = data.payday;
+          if (data.entryType === "in" || data.entryType === "out") state.entryType = data.entryType;
+          if (THEMES.indexOf(data.theme) !== -1) state.theme = data.theme;
+          if (LANGS.indexOf(data.language) !== -1) state.language = data.language;
+          if (APPEARANCES.indexOf(data.appearance) !== -1) state.appearance = data.appearance;
+          if (typeof data.uid === "number" && data.uid >= 1) uid = data.uid;
+          // Keep uid ahead of every restored id, even if it was not saved.
+          [state.entries, state.payments, state.plans, state.savings].forEach(function (list) {
+            list.forEach(function (item) { if (item && typeof item.id === "number" && item.id >= uid) uid = item.id + 1; });
+          });
+        } catch (e) { /* corrupted or unavailable storage — start empty */ }
+      }
+      loadState();
+
+      var OUT_CATS = ["Groceries", "Eating out", "Transport", "Housing", "Bills", "Shopping", "Entertainment", "Health", "Travel", "Other spending"];
+      var IN_CATS = ["Salary", "Payback", "Refund", "Other income"];
+
+      function $(id) { return document.getElementById(id); }
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function parseDate(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
+      function fmtDate(s) {
+        return parseDate(s).toLocaleDateString(LOCALES[state.language] || "en-GB", { day: "numeric", month: "short", year: "numeric" });
+      }
+      function fmt(n) {
+        try {
+          return new Intl.NumberFormat(LOCALES[state.language] || "en-GB", { style: "currency", currency: state.currency }).format(n);
+        } catch (e) {
+          return n.toFixed(2);
+        }
+      }
+      function addMonths(dateStr, m) {
+        var d = parseDate(dateStr);
+        var day = d.getDate();
+        d.setDate(1);
+        d.setMonth(d.getMonth() + m);
+        var last = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+        d.setDate(Math.min(day, last));
+        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      }
+      function daysUntil(dateStr) {
+        var a = parseDate(todayStr()), b = parseDate(dateStr);
+        return Math.round((b - a) / 86400000);
+      }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      var toastTimer = null;
+      function toast(msg) {
+        var el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2400);
+      }
+
+      // ---------- milestone celebration ----------
+      var celebrateTimer = null;
+      function celebrate(amount) {
+        var tier = amount >= 2500 ? "big" : amount >= 500 ? "medium" : "small";
+        var count = tier === "big" ? 140 : tier === "medium" ? 80 : 40;
+        var dur = tier === "big" ? 4500 : tier === "medium" ? 3200 : 2200;
+        var box = $("celebrate"), fx = $("celebrateFx");
+        $("celebrateText").textContent = t("msCelebrate", { amount: fmt(amount) });
+        box.className = "show fx-" + tier;
+        var colors = ["#22c55e", "#3b82f6", "#f59e0b", "#ec4899", "#8b5cf6", "#ef4444", "#14b8a6"];
+        var html = "";
+        for (var i = 0; i < count; i++) {
+          var ang = Math.random() * Math.PI * 2;
+          var dist = 60 + Math.random() * (tier === "big" ? 260 : tier === "medium" ? 190 : 130);
+          var dx = Math.round(Math.cos(ang) * dist) + "px";
+          var dy = Math.round(Math.sin(ang) * dist) + "px";
+          var rot = Math.round(Math.random() * 720 - 360) + "deg";
+          var d = (dur / 1000 * (0.7 + Math.random() * 0.5)).toFixed(2) + "s";
+          html += '<span class="fx-bit" style="background:' + colors[i % colors.length] +
+            ';--dx:' + dx + ';--dy:' + dy + ';--rot:' + rot + ';--dur:' + d + '"></span>';
+        }
+        fx.innerHTML = html;
+        clearTimeout(celebrateTimer);
+        celebrateTimer = setTimeout(function () { box.className = ""; fx.innerHTML = ""; }, dur);
+      }
+
+      // ---------- pay cycle ----------
+      function cycleRange() {
+        var now = new Date();
+        var y = now.getFullYear(), m = now.getMonth(), day = now.getDate();
+        var start, end;
+        if (day >= state.payday) {
+          start = new Date(y, m, state.payday);
+          end = new Date(y, m + 1, state.payday - 1);
+        } else {
+          start = new Date(y, m - 1, state.payday);
+          end = new Date(y, m, state.payday - 1);
+        }
+        function s(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        return { start: s(start), end: s(end), startD: start, endD: end };
+      }
+      function inCycle(dateStr) {
+        var c = cycleRange();
+        return dateStr >= c.start && dateStr <= c.end;
+      }
+
+      // ---------- derived numbers ----------
+      function balance() {
+        return state.entries.reduce(function (t, e) { return t + (e.type === "in" ? e.amount : -e.amount); }, 0);
+      }
+      function planNextDue(p) {
+        if (p.made >= p.total) return null;
+        return addMonths(p.firstDate, p.made);
+      }
+      function reservedItems() {
+        var items = [];
+        state.payments.forEach(function (p) {
+          var d = daysUntil(p.date);
+          if (d >= 0 && d <= 30) items.push({ name: p.name, amount: p.amount, date: p.date, kind: "Payment" });
+        });
+        state.plans.forEach(function (p) {
+          var nd = planNextDue(p);
+          if (!nd) return;
+          var d = daysUntil(nd);
+          if (d >= 0 && d <= 30) items.push({ name: p.name, amount: p.amount, date: nd, kind: "Instalment" });
+        });
+        items.sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        return items;
+      }
+      function savingsTotal() {
+        return state.savings.reduce(function (t, s) { return t + s.amount; }, 0);
+      }
+      function dueBadge(dateStr) {
+        var d = daysUntil(dateStr);
+        if (d < 0) return '<span class="badge over">' + esc(t("dueOverdue")) + '</span>';
+        if (d === 0) return '<span class="badge due">' + esc(t("dueToday")) + '</span>';
+        if (d <= 7) return '<span class="badge due">' + esc(d === 1 ? t("dueInOne") : t("dueIn", { n: d })) + "</span>";
+        return "";
+      }
+
+      // ---------- rendering ----------
+      function render() {
+        saveState();
+        var bal = balance();
+        var res = reservedItems();
+        var resTotal = res.reduce(function (t, i) { return t + i.amount; }, 0);
+        var safe = bal - resTotal;
+        var cyc = cycleRange();
+        var inC = 0, outC = 0;
+        state.entries.forEach(function (e) {
+          if (!inCycle(e.date)) return;
+          if (e.type === "in") inC += e.amount; else outC += e.amount;
+        });
+
+        $("cycleLabel").textContent = t("cycleLabel", { start: localeDate(cyc.startD, { day: "numeric", month: "short" }), end: localeDate(cyc.endD, { day: "numeric", month: "short", year: "numeric" }), ordinal: ordinal(state.payday) });
+        $("safeSpend").textContent = fmt(safe);
+        $("safeNote").textContent = state.entries.length === 0 && res.length === 0
+          ? t("safeEmpty")
+          : res.length
+            ? t("safeReserved", { amount: fmt(resTotal) })
+            : t("safeFree");
+        // Daily safe-to-spend: safe amount split over the days left in this cycle.
+        var daysLeft = Math.max(1, Math.round((cyc.endD - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 86400000) + 1);
+        $("dailyLine").textContent = state.entries.length === 0 && res.length === 0
+          ? ""
+          : safe > 0
+            ? (daysLeft === 1
+              ? t("dailyLineOne", { amount: fmt(safe / daysLeft), date: localeDate(cyc.endD, { day: "numeric", month: "short" }) })
+              : t("dailyLine", { amount: fmt(safe / daysLeft), date: localeDate(cyc.endD, { day: "numeric", month: "short" }), days: daysLeft }))
+            : t("dailyNone");
+        $("statBalance").textContent = fmt(bal);
+        $("statReserved").textContent = fmt(resTotal);
+        $("statIn").textContent = fmt(inC);
+        $("statOut").textContent = fmt(outC);
+
+        // Upcoming on overview: next 3 reserved items
+        var up = $("upcomingList");
+        if (!res.length) {
+          up.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("emptyUpcomingTitle")) + '</strong><p style="margin:0;">' + esc(t("emptyUpcomingText")) + '</p></div>';
+        } else {
+          up.innerHTML = res.slice(0, 3).map(function (i) {
+            return '<div class="item"><span class="dot out"></span><div class="grow"><div class="name">' +
+              esc(i.name) + dueBadge(i.date) + '</div><div class="meta">' + kindLabel(i.kind) + " · " + t("dueWord") + " " + fmtDate(i.date) +
+              '</div></div><div class="amt mono neg">−' + esc(fmt(i.amount)) + "</div></div>";
+          }).join("");
+        }
+
+        renderActivity();
+        renderPayments();
+        renderPlans();
+        renderSavings();
+
+        // Start-here guide: only until the first thing has been entered.
+        var isEmpty = state.entries.length === 0 && state.payments.length === 0 &&
+          state.plans.length === 0 && state.savings.length === 0;
+        $("startCard").style.display = isEmpty ? "" : "none";
+
+        // pips
+        var payDue = state.payments.filter(function (p) { return daysUntil(p.date) <= 7; }).length;
+        var planDue = state.plans.filter(function (p) { var nd = planNextDue(p); return nd && daysUntil(nd) <= 7; }).length;
+        setPip("payPip", payDue);
+        setPip("planPip", planDue);
+      }
+      function ordinal(n) {
+        if (state.language === "tr") {
+          if (n === 10 || n === 30) return n + "'u";
+          if (n === 20) return n + "'si";
+          var last = n % 10;
+          var suf = (last === 1 || last === 5 || last === 8) ? "'i" : (last === 2 || last === 7) ? "'si" : (last === 3 || last === 4) ? "'\u00fc" : last === 6 ? "'s\u0131" : last === 9 ? "'u" : "'\u0131";
+          return n + suf;
+        }
+        if (state.language === "en") {
+          var s = ["th", "st", "nd", "rd"], v = n % 100;
+          return n + (s[(v - 20) % 10] || s[v] || s[0]);
+        }
+        return String(n);
+      }
+      function setPip(id, n) {
+        var el = $(id);
+        el.textContent = n;
+        el.style.display = n > 0 ? "inline-flex" : "none";
+      }
+      function moneyCell(amount, type) {
+        var sign = type === "in" ? "+" : "−";
+        return '<div class="amt mono ' + (type === "in" ? "pos" : "neg") + '">' + sign + esc(fmt(Math.abs(amount))) + "</div>";
+      }
+
+      function prevCycleRange() {
+        var c = cycleRange();
+        var prevEnd = new Date(c.startD); prevEnd.setDate(prevEnd.getDate() - 1);
+        var prevStart = new Date(c.startD); prevStart.setMonth(prevStart.getMonth() - 1);
+        function s(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        return { start: s(prevStart), end: s(prevEnd) };
+      }
+      function renderActivity() {
+        // This cycle vs last cycle: one line, no charts.
+        var cyc = cycleRange(), prev = prevCycleRange();
+        var outNow = 0, outPrev = 0;
+        state.entries.forEach(function (e) {
+          if (e.type !== "out") return;
+          if (e.date >= cyc.start && e.date <= cyc.end) outNow += e.amount;
+          else if (e.date >= prev.start && e.date <= prev.end) outPrev += e.amount;
+        });
+        $("trendLine").textContent = (outNow === 0 && outPrev === 0)
+          ? t("trendNone")
+          : outPrev === 0
+            ? t("trendNoPrev", { a: fmt(outNow) })
+            : outNow <= outPrev
+              ? t("trendLess", { a: fmt(outNow), b: fmt(outPrev - outNow), c: fmt(outPrev) })
+              : t("trendMore", { a: fmt(outNow), b: fmt(outNow - outPrev), c: fmt(outPrev) });
+        // category totals (spending, this cycle)
+        var totals = {};
+        state.entries.forEach(function (e) {
+          if (e.type === "out" && inCycle(e.date)) totals[e.category] = (totals[e.category] || 0) + e.amount;
+        });
+        var cats = Object.keys(totals).sort(function (a, b) { return totals[b] - totals[a]; });
+        var max = cats.length ? totals[cats[0]] : 0;
+        $("catList").innerHTML = cats.length ? cats.map(function (c) {
+          return '<div class="catbar"><div class="cname">' + esc(catLabel(c)) + '</div><div class="track"><div style="width:' +
+            Math.max(4, Math.round(totals[c] / max * 100)) + '%"></div></div><div class="camt mono">' + esc(fmt(totals[c])) + "</div></div>";
+        }).join("") : '<div class="empty" style="margin:0;"><strong>' + esc(t("emptyCatTitle")) + '</strong><p style="margin:0;">' + esc(t("emptyCatText")) + '</p></div>';
+
+        var list = $("entryList");
+        if (!state.entries.length) {
+          list.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("emptyEntriesTitle")) + '</strong><p style="margin:0;">' + esc(t("emptyEntriesText")) + '</p></div>';
+          return;
+        }
+        var sorted = state.entries.slice().sort(function (a, b) {
+          return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1);
+        });
+        list.innerHTML = sorted.map(function (e) {
+          return '<div class="item"><span class="dot ' + e.type + '"></span><div class="grow"><div class="name">' +
+            esc(e.note || catLabel(e.category)) + '</div><div class="meta">' + esc(catLabel(e.category)) + " · " + fmtDate(e.date) +
+            '</div></div>' + moneyCell(e.amount, e.type) +
+            '<button type="button" class="btn small ghost" data-edit-entry="' + e.id + '">' + esc(t("edit")) + '</button>' +
+            '<button type="button" class="btn danger-ghost" data-del-entry="' + e.id + '" aria-label="' + esc(t("delete")) + '">' + esc(t("delete")) + '</button></div>';
+        }).join("");
+      }
+
+      function renderPayments() {
+        var list = $("paymentList");
+        if (!state.payments.length) {
+          list.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("emptyPayTitle")) + '</strong><p style="margin:0;">' + esc(t("emptyPayText")) + '</p></div>';
+          return;
+        }
+        var sorted = state.payments.slice().sort(function (a, b) { return a.date < b.date ? -1 : 1; });
+        list.innerHTML = sorted.map(function (p) {
+          return '<div class="item"><span class="dot out"></span><div class="grow"><div class="name">' + esc(p.name) +
+            dueBadge(p.date) + '</div><div class="meta">' + t("dueWord") + ' ' + fmtDate(p.date) + " · " +
+            (p.repeat === "monthly" ? t("monthly") : t("once")) + " · " + esc(catLabel(p.category)) +
+            '</div></div><div class="actions"><div class="amt mono">' + esc(fmt(p.amount)) + "</div>" +
+            '<button type="button" class="btn small" data-pay-payment="' + p.id + '">' + esc(t("markPaid")) + '</button>' +
+            '<button type="button" class="btn danger-ghost" data-del-payment="' + p.id + '" aria-label="' + esc(t("delete")) + '">' + esc(t("delete")) + '</button></div></div>';
+        }).join("");
+      }
+
+      function renderPlans() {
+        var wrap = $("planList");
+        if (!state.plans.length) {
+          wrap.innerHTML = '<div class="empty"><strong>' + esc(t("emptyPlanTitle")) + '</strong><p>' + esc(t("emptyPlanText")) + '</p></div>';
+          return;
+        }
+        wrap.innerHTML = state.plans.map(function (p) {
+          var nd = planNextDue(p);
+          var done = p.made >= p.total;
+          var paidAmt = p.made * p.amount, leftAmt = (p.total - p.made) * p.amount;
+          var pct = p.total ? Math.round(p.made / p.total * 100) : 0;
+          var head = done
+            ? '<span class="badge ok">' + esc(t("paidOff")) + '</span>'
+            : dueBadge(nd);
+          var actions = done ? "" :
+            '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn small" data-pay-plan="' + p.id + '">' + esc(t("markNext")) + '</button>' +
+            '<button type="button" class="btn danger-ghost" data-del-plan="' + p.id + '">' + esc(t("delete")) + '</button></div>';
+          if (done) actions = '<div style="margin-top:12px;"><button type="button" class="btn danger-ghost" data-del-plan="' + p.id + '">' + esc(t("delete")) + '</button></div>';
+          return '<div class="card"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;"><h2 style="margin:0;">' +
+            esc(p.name) + head + '</h2><div class="mono" style="font-weight:600;">' + esc(fmt(p.amount)) + '<span style="color:var(--ink-soft);font-size:.85rem;">' + esc(t("perMonth")) + '</span></div></div>' +
+            '<div class="meta" style="font-size:.88rem;color:var(--ink-soft);margin-top:6px;">' +
+            (done ? t("planAll", { n: p.total }) :
+              t("planNext", { a: p.made + 1, b: p.total, date: fmtDate(nd) })) +
+            " · " + esc(catLabel(p.category)) + '</div>' +
+            '<div class="bar"><div style="width:' + pct + '%"></div></div>' +
+            '<div style="display:flex;justify-content:space-between;font-size:.88rem;margin-top:8px;color:var(--ink-soft);"><span>' + esc(t("paidSoFar")) + ' <strong class="mono" style="color:var(--ink);">' +
+            esc(fmt(paidAmt)) + '</strong></span><span>' + esc(t("stillToPay")) + ' <strong class="mono" style="color:var(--ink);">' + esc(fmt(leftAmt)) + "</strong></span></div>" +
+            actions + "</div>";
+        }).join("");
+      }
+
+      function renderSavings() {
+        var total = savingsTotal();
+        $("savTotal").textContent = fmt(total);
+        var pct = state.goal > 0 ? Math.min(100, Math.round(total / state.goal * 100)) : 0;
+        $("savBar").style.width = pct + "%";
+        if (state.goal > 0) {
+          $("savGoalLine").textContent = t("goalLine", { total: fmt(total), goal: fmt(state.goal), pct: pct }) +
+            (total >= state.goal ? t("goalReached") : t("goalToGo", { amount: fmt(state.goal - total) }));
+        } else {
+          $("savGoalLine").textContent = t("noGoal");
+        }
+        var msgs = [
+          [0, "savMsg0"],
+          [1, "savMsg1"],
+          [25, "savMsg25"],
+          [50, "savMsg50"],
+          [75, "savMsg75"],
+          [100, "savMsg100"]
+        ];
+        var msg = t(msgs[0][1]);
+        if (state.goal > 0) { for (var i = 0; i < msgs.length; i++) if (pct >= msgs[i][0]) msg = t(msgs[i][1]); }
+        else if (total > 0) msg = t("savMsgGrow");
+        $("savMotivate").textContent = msg;
+
+        // Milestones: same ones as the personal app — 100, 250, 500, 1000, 2500, 5000.
+        var ms = $("msList");
+        var sortedMs = DEFAULT_MILESTONES.slice();
+        if (!sortedMs.length) {
+          ms.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("msTitle")) + '</strong><p style="margin:0;">' + esc(t("msEmpty")) + '</p></div>';
+        } else {
+          var nextMs = null;
+          sortedMs.forEach(function (m) { if (nextMs === null && total < m) nextMs = m; });
+          ms.innerHTML = sortedMs.map(function (m) {
+            var done = total >= m, isNext = m === nextMs;
+            var mark = done ? "✓" : (isNext ? "→" : "·");
+            var meta = done ? t("msReached") : (isNext ? t("msNext") + " · " + t("msToGo", { amount: fmt(m - total) }) : t("msToGo", { amount: fmt(m - total) }));
+            return '<div class="ms-row' + (done ? " done" : isNext ? " next" : "") + '"><span class="ms-mark">' + mark + '</span>' +
+              '<div class="grow"><div class="ms-amt mono">' + esc(fmt(m)) + '</div><div class="ms-meta">' + esc(meta) + '</div></div></div>';
+          }).join("");
+        }
+
+        var list = $("savList");
+        if (!state.savings.length) {
+          list.innerHTML = '<div class="empty" style="margin:0;"><strong>' + esc(t("emptySavTitle")) + '</strong><p style="margin:0;">' + esc(t("emptySavText")) + '</p></div>';
+          return;
+        }
+        var sorted = state.savings.slice().sort(function (a, b) {
+          return a.date === b.date ? b.id - a.id : (a.date < b.date ? 1 : -1);
+        });
+        list.innerHTML = sorted.map(function (s) {
+          var type = s.amount >= 0 ? "in" : "out";
+          return '<div class="item"><span class="dot ' + type + '"></span><div class="grow"><div class="name">' +
+            esc(s.note || (s.amount >= 0 ? t("deposit") : t("withdrawal"))) + '</div><div class="meta">' + fmtDate(s.date) +
+            '</div></div>' + moneyCell(s.amount, type) +
+            '<button type="button" class="btn danger-ghost" data-del-saving="' + s.id + '" aria-label="' + esc(t("delete")) + '">' + esc(t("delete")) + '</button></div>';
+        }).join("");
+      }
+
+      // ---------- undo ----------
+      function showUndo(list, item, label) {
+        lastDeleted = { list: list, item: item };
+        $("undoText").textContent = label;
+        $("undoBar").classList.add("show");
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(function () { $("undoBar").classList.remove("show"); lastDeleted = null; }, 6000);
+      }
+      $("undoBtn").addEventListener("click", function () {
+        if (!lastDeleted) return;
+        state[lastDeleted.list].push(lastDeleted.item);
+        var label = lastDeleted.item.name || lastDeleted.item.note || lastDeleted.item.category || t("entryWord");
+        lastDeleted = null;
+        $("undoBar").classList.remove("show");
+        render();
+        toast(t("restored", { name: label }));
+      });
+      function deleteWithUndo(list, id, label) {
+        var item = state[list].find(function (x) { return x.id === id; });
+        if (!item) return;
+        state[list] = state[list].filter(function (x) { return x.id !== id; });
+        render();
+        showUndo(list, item, label + t("deletedSuffix"));
+      }
+
+      // ---------- tabs ----------
+      var tabBtns = document.querySelectorAll("nav.tabs button");
+      function showTab(name) {
+        document.querySelectorAll(".view").forEach(function (v) { v.classList.remove("active"); });
+        $("view-" + name).classList.add("active");
+        tabBtns.forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-tab") === name); });
+        window.scrollTo(0, 0);
+      }
+      tabBtns.forEach(function (b) {
+        b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); });
+      });
+
+      // ---------- add entry ----------
+      function fillCategories() {
+        var cats = state.entryType === "in" ? IN_CATS : OUT_CATS;
+        $("eCategory").innerHTML = cats.map(function (c) { return '<option value="' + esc(c) + '">' + esc(catLabel(c)) + "</option>"; }).join("");
+      }
+      function fillOutCategories() {
+        var html = OUT_CATS.map(function (c) { return '<option value="' + esc(c) + '">' + esc(catLabel(c)) + "</option>"; }).join("");
+        $("pCategory").innerHTML = html;
+        $("iCategory").innerHTML = html;
+      }
+      function setEntryType(t) {
+        state.entryType = t;
+        $("segIn").className = t === "in" ? "on-in" : "";
+        $("segOut").className = t === "out" ? "on-out" : "";
+        fillCategories();
+        saveState();
+      }
+      $("segIn").addEventListener("click", function () { setEntryType("in"); });
+      $("segOut").addEventListener("click", function () { setEntryType("out"); });
+
+      function clearEdit() {
+        editingId = null;
+        $("editNote").classList.remove("show");
+        $("entrySubmit").textContent = t("addAmount");
+        $("eAmount").value = ""; $("eNote").value = "";
+      }
+      $("cancelEdit").addEventListener("click", function () { clearEdit(); showTab("activity"); });
+      $("entryForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var amt = parseFloat($("eAmount").value);
+        if (!(amt > 0)) { toast(t("toastAmount")); return; }
+        var data = {
+          type: state.entryType, amount: Math.round(amt * 100) / 100,
+          category: $("eCategory").value, date: $("eDate").value || todayStr(),
+          note: $("eNote").value.trim()
+        };
+        if (editingId) {
+          var ex = state.entries.find(function (x) { return x.id === editingId; });
+          if (ex) { ex.type = data.type; ex.amount = data.amount; ex.category = data.category; ex.date = data.date; ex.note = data.note; }
+          clearEdit();
+          render();
+          toast(t("toastEntryUpdated"));
+        } else {
+          data.id = nextId();
+          state.entries.push(data);
+          $("eAmount").value = ""; $("eNote").value = "";
+          render();
+          toast(state.entryType === "in" ? t("toastIn") : t("toastOut"));
+        }
+        showTab("activity");
+      });
+
+      // ---------- payments ----------
+      $("paymentForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var amt = parseFloat($("pAmount").value);
+        if (!(amt > 0)) { toast(t("toastAmount")); return; }
+        state.payments.push({
+          id: nextId(), name: $("pName").value.trim() || t("paymentDefault"),
+          amount: Math.round(amt * 100) / 100, date: $("pDate").value || todayStr(),
+          repeat: $("pRepeat").value, category: $("pCategory").value
+        });
+        $("pName").value = ""; $("pAmount").value = "";
+        render();
+        toast(t("toastPayAdded"));
+      });
+
+      // ---------- instalments ----------
+      $("planForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var amt = parseFloat($("iAmount").value);
+        var total = parseInt($("iTotal").value, 10);
+        var made = parseInt($("iMade").value, 10) || 0;
+        if (!(amt > 0) || !(total >= 1)) { toast(t("toastPlanCheck")); return; }
+        if (made > total) made = total;
+        state.plans.push({
+          id: nextId(), name: $("iName").value.trim() || t("planDefault"),
+          amount: Math.round(amt * 100) / 100, total: total, made: made,
+          firstDate: $("iDate").value || todayStr(), category: $("iCategory").value
+        });
+        $("iName").value = ""; $("iAmount").value = ""; $("iTotal").value = ""; $("iMade").value = "0";
+        render();
+        toast(t("toastPlanAdded"));
+      });
+
+      // ---------- savings ----------
+      function savingsMove(sign) {
+        var amt = parseFloat($("sAmount").value);
+        if (!(amt > 0)) { toast(t("toastAmount")); return; }
+        if (sign < 0 && amt > savingsTotal()) { toast(t("toastSavMore")); return; }
+        var before = savingsTotal();
+        state.savings.push({
+          id: nextId(), amount: sign * Math.round(amt * 100) / 100,
+          date: $("sDate").value || todayStr(), note: $("sNote").value.trim()
+        });
+        $("sAmount").value = ""; $("sNote").value = "";
+        render();
+        toast(sign > 0 ? t("toastSavAdded") : t("toastSavOut"));
+        if (sign > 0) {
+          var after = savingsTotal();
+          var crossed = null;
+          DEFAULT_MILESTONES.forEach(function (m) { if (before < m && after >= m) crossed = m; });
+          if (crossed !== null) celebrate(crossed);
+        }
+      }
+      $("savForm").addEventListener("submit", function (ev) { ev.preventDefault(); savingsMove(1); });
+      $("savWithdraw").addEventListener("click", function () { savingsMove(-1); });
+      $("goalForm").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var g = parseFloat($("gAmount").value);
+        state.goal = g > 0 ? Math.round(g * 100) / 100 : 0;
+        render();
+        toast(state.goal ? t("toastGoalSet") : t("toastGoalCleared"));
+      });
+
+      // ---------- delegated actions (mark paid / delete) ----------
+      document.addEventListener("click", function (ev) {
+        var el = ev.target;
+        function attr(name) { return el.getAttribute && el.getAttribute(name); }
+        var delEntry = attr("data-del-entry"), editEntry = attr("data-edit-entry"), payPay = attr("data-pay-payment"), delPay = attr("data-del-payment");
+        var payPlan = attr("data-pay-plan"), delPlan = attr("data-del-plan"), delSav = attr("data-del-saving");
+        if (editEntry) {
+          var en = state.entries.find(function (x) { return x.id === +editEntry; });
+          if (!en) return;
+          editingId = en.id;
+          setEntryType(en.type);
+          $("eAmount").value = en.amount;
+          $("eCategory").value = en.category;
+          $("eDate").value = en.date;
+          $("eNote").value = en.note || "";
+          $("editNote").classList.add("show");
+          $("entrySubmit").textContent = t("saveChanges");
+          showTab("add");
+        } else if (delEntry) {
+          deleteWithUndo("entries", +delEntry, t("entryWord"));
+        } else if (payPay) {
+          var p = state.payments.find(function (x) { return x.id === +payPay; });
+          if (!p) return;
+          state.entries.push({ id: nextId(), type: "out", amount: p.amount, category: p.category, date: todayStr(), note: p.name });
+          if (p.repeat === "monthly") p.date = addMonths(p.date, 1);
+          else state.payments = state.payments.filter(function (x) { return x.id !== p.id; });
+          render(); toast(t("paidToast", { name: p.name }));
+        } else if (delPay) {
+          var dp = state.payments.find(function (x) { return x.id === +delPay; });
+          deleteWithUndo("payments", +delPay, dp ? dp.name : t("paymentDefault"));
+        } else if (payPlan) {
+          var pl = state.plans.find(function (x) { return x.id === +payPlan; });
+          if (!pl || pl.made >= pl.total) return;
+          state.entries.push({ id: nextId(), type: "out", amount: pl.amount, category: pl.category, date: todayStr(), note: pl.name + t("instalmentSuffix") });
+          pl.made += 1;
+          render(); toast(pl.made >= pl.total ? t("planDoneToast", { name: pl.name }) : t("planStepToast", { name: pl.name, a: pl.made, b: pl.total }));
+        } else if (delPlan) {
+          var dpl = state.plans.find(function (x) { return x.id === +delPlan; });
+          deleteWithUndo("plans", +delPlan, dpl ? dpl.name : t("planDefault"));
+        } else if (delSav) {
+          deleteWithUndo("savings", +delSav, t("savTitle"));
+        }
+      });
+
+      // ---------- quick actions (Overview) ----------
+      document.addEventListener("click", function (ev) {
+        var el = ev.target;
+        if (!el || !el.getAttribute) return;
+        var gotoTab = el.getAttribute("data-goto");
+        var gotoAdd = el.getAttribute("data-goto-add");
+        if (gotoAdd) { setEntryType(gotoAdd); showTab("add"); }
+        else if (gotoTab) { showTab(gotoTab); }
+      });
+
+      // ---------- settings: theme / language / appearance pickers ----------
+      document.querySelectorAll("[data-theme-pick]").forEach(function (b) {
+        b.addEventListener("click", function () { setTheme(b.getAttribute("data-theme-pick")); });
+      });
+      document.querySelectorAll("[data-lang-pick]").forEach(function (b) {
+        b.addEventListener("click", function () { setLanguage(b.getAttribute("data-lang-pick")); });
+      });
+      document.querySelectorAll("[data-appearance-pick]").forEach(function (b) {
+        b.addEventListener("click", function () { setAppearance(b.getAttribute("data-appearance-pick")); });
+      });
+
+      // ---------- settings ----------
+      var paydaySel = $("setPayday");
+      var opts = "";
+      for (var d = 1; d <= 28; d++) opts += '<option value="' + d + '"' + (d === state.payday ? " selected" : "") + ">" + d + "</option>";
+      paydaySel.innerHTML = opts;
+      paydaySel.addEventListener("change", function () { state.payday = +paydaySel.value; render(); });
+      $("setCurrency").value = state.currency;
+      $("setCurrency").addEventListener("change", function () { state.currency = this.value; render(); });
+
+      // ---------- backup: export + import (Overview, "Your data") ----------
+      function downloadBackup() {
+        var data = { app: "budget-control", version: 1, exported: todayStr(),
+          entries: state.entries, payments: state.payments, plans: state.plans,
+          savings: state.savings, goal: state.goal, milestones: state.milestones, currency: state.currency, payday: state.payday,
+          theme: state.theme, language: state.language, appearance: state.appearance };
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "budget-control-backup-" + todayStr() + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        toast(t("toastBackupDown"));
+      }
+      $("exportBtn").addEventListener("click", downloadBackup);
+      $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+      $("importFile").addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            if (!data || typeof data !== "object" || !Array.isArray(data.entries) ||
+                !Array.isArray(data.payments) || !Array.isArray(data.plans) || !Array.isArray(data.savings)) throw new Error("bad file");
+            state.entries = data.entries; state.payments = data.payments;
+            state.plans = data.plans; state.savings = data.savings;
+            if (typeof data.goal === "number" && data.goal >= 0) state.goal = data.goal;
+            state.milestones = DEFAULT_MILESTONES.slice();
+            if (typeof data.currency === "string" && data.currency) state.currency = data.currency;
+            if (typeof data.payday === "number" && data.payday >= 1 && data.payday <= 28) state.payday = data.payday;
+            if (THEMES.indexOf(data.theme) !== -1) state.theme = data.theme;
+            if (LANGS.indexOf(data.language) !== -1) state.language = data.language;
+            if (APPEARANCES.indexOf(data.appearance) !== -1) state.appearance = data.appearance;
+            applyTheme(); applyAppearance();
+            uid = 1;
+            [state.entries, state.payments, state.plans, state.savings].forEach(function (list) {
+              list.forEach(function (item) { if (item && typeof item.id === "number" && item.id >= uid) uid = item.id + 1; });
+            });
+            if (state.goal > 0) $("gAmount").value = state.goal;
+            $("setCurrency").value = state.currency;
+            var opts = ""; for (var d = 1; d <= 28; d++) opts += '<option value="' + d + '"' + (d === state.payday ? " selected" : "") + ">" + d + "</option>";
+            $("setPayday").innerHTML = opts;
+            clearEdit(); applyLanguage();
+            toast(t("toastBackupRestored"));
+          } catch (e) { toast(t("toastBackupBad")); }
+          ev.target.value = "";
+        };
+        reader.readAsText(f);
+      });
+
+      // ---------- install (Add to Home Screen) ----------
+      (function setupInstallCard() {
+        var standalone = false;
+        try { standalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true; } catch (e) {}
+        if (standalone) {
+          $("installTitle").textContent = t("installedTitle");
+          $("installSteps").style.display = "none";
+          $("installedNote").style.display = "";
+        }
+      })();
+      window.addEventListener("pagehide", saveState);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveState(); });
+
+      // ---------- init ----------
+      fillOutCategories();
+      if (state.goal > 0) $("gAmount").value = state.goal;
+      var today = todayStr();
+      ["eDate", "pDate", "iDate", "sDate"].forEach(function (id) { $(id).value = today; });
+      setEntryType(state.entryType || "out");
+      applyTheme();
+      applyAppearance();
+      applyLanguage();
+    </script>
+  </body>
+</html>

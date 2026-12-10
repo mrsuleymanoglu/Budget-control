@@ -1,0 +1,7 @@
+// Top-level build file for the Budget Control Android wrapper.
+// The app itself is the same single-file web app (index.html) bundled in
+// app/src/main/assets/www/ and shown in a WebView. No code changes to it.
+plugins {
+    id 'com.android.application' version '8.5.2' apply false
+    id 'org.jetbrains.kotlin.android' version '1.9.24' apply false
+}
