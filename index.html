@@ -210,6 +210,21 @@
         transition: opacity .25s ease, transform .25s ease; z-index: 60; max-width: 92vw; text-align: center;
       }
       .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+      .undo-bar {
+        position: fixed; left: 50%; transform: translateX(-50%);
+        bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+        background: var(--ink); color: var(--bg); font-weight: 600; font-size: .92rem;
+        padding: 8px 8px 8px 18px; border-radius: 999px; z-index: 60;
+        display: none; align-items: center; gap: 12px; max-width: 92vw;
+        box-shadow: var(--shadow);
+      }
+      .undo-bar.show { display: inline-flex; }
+      .undo-bar button { border: none; background: var(--accent); color: #fff; font: inherit; font-weight: 800; border-radius: 999px; padding: 8px 16px; min-height: 36px; cursor: pointer; }
+      .edit-note { display: none; background: var(--amber-soft); color: var(--amber); border-radius: 12px; padding: 10px 12px; font-size: .9rem; font-weight: 600; margin-bottom: 12px; }
+      .edit-note.show { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+      .edit-note button { border: none; background: transparent; color: var(--amber); font: inherit; font-weight: 800; cursor: pointer; padding: 4px 6px; }
+      .section-label { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 20px 2px 8px; }
+      .section-label:first-child { margin-top: 0; }
 
       nav.tabs {
         position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
@@ -300,8 +315,14 @@
           <div class="label">Safe to spend</div>
           <div class="big mono" id="safeSpend">—</div>
           <p class="note" id="safeNote">Add your first amount to get started.</p>
+          <p class="note" id="dailyLine" style="margin-top:6px;font-weight:600;"></p>
         </div>
         <p class="formula">Balance <strong>−</strong> Reserved <strong>=</strong> <strong>Safe to spend</strong></p>
+
+        <div class="quick">
+          <button type="button" class="btn" data-goto-add="in">+ Money in</button>
+          <button type="button" class="btn ghost" data-goto-add="out">− Money out</button>
+        </div>
 
         <div class="card" id="startCard" style="display:none;">
           <h2>Start here — 3 steps</h2>
@@ -312,11 +333,13 @@
           </ol>
         </div>
 
-        <div class="quick">
-          <button type="button" class="btn" data-goto-add="in">+ Money in</button>
-          <button type="button" class="btn ghost" data-goto-add="out">− Money out</button>
+        <div class="section-label">Next up</div>
+        <div class="card">
+          <h2>Coming up</h2>
+          <div id="upcomingList"></div>
         </div>
 
+        <div class="section-label">This pay cycle</div>
         <div class="stat-grid">
           <div class="card stat">
             <div class="label">Balance</div>
@@ -338,11 +361,6 @@
             <div class="val mono neg" id="statOut">—</div>
             <div class="hint" id="statOutHint">This pay cycle</div>
           </div>
-        </div>
-
-        <div class="card">
-          <h2>Coming up</h2>
-          <div id="upcomingList"></div>
         </div>
 
         <div class="card">
@@ -368,7 +386,18 @@
           <p class="sub" style="margin:12px 0 0;">Your budget cycle runs from one payday to the day before the next, so bills that land just before payday stay in the cycle that has to cover them.</p>
         </div>
 
-        <div class="card" id="installCard">
+        <div class="card">
+          <h2>Your data</h2>
+          <p class="sub" style="margin-bottom:12px;">Everything lives on this phone. Download a backup now and then, so you can restore it if you ever clear Safari data or change phones.</p>
+          <div class="row2">
+            <button type="button" class="btn" id="exportBtn">Download backup</button>
+            <button type="button" class="btn ghost" id="importBtn">Restore backup</button>
+          </div>
+          <input type="file" id="importFile" accept=".json,application/json" class="sr" aria-label="Choose a backup file" />
+          <p class="sub" style="margin:10px 0 0;">The backup is a file with your entries, payments, plans and savings — nothing leaves your phone unless you share that file yourself.</p>
+        </div>
+
+<div class="card" id="installCard">
           <h2 id="installTitle">Use it like an app on iPhone</h2>
           <div id="installSteps">
             <p class="sub" style="margin:0;">Add it to your Home Screen and it opens full-screen, with its own icon — no browser bar.</p>
@@ -392,6 +421,7 @@
         <h1>Add an amount</h1>
         <p class="sub">One entry — the app files it and recalculates everything.</p>
         <div class="card">
+          <div class="edit-note" id="editNote"><span>Editing an entry — change it below, then save.</span><button type="button" id="cancelEdit">Cancel</button></div>
           <div class="seg" role="group" aria-label="Money in or out">
             <button type="button" id="segIn">Money in</button>
             <button type="button" id="segOut" class="on-out">Money out</button>
@@ -412,7 +442,7 @@
               </div>
             </div>
             <div style="margin-top:18px;">
-              <button class="btn" type="submit">Add amount</button>
+              <button class="btn" type="submit" id="entrySubmit">Add amount</button>
             </div>
           </form>
         </div>
@@ -424,6 +454,7 @@
         <p class="sub">Where the money went, grouped by category for this pay cycle.</p>
         <div class="card" id="catCard">
           <h2>Spending by category</h2>
+          <p class="sub" id="trendLine" style="margin-bottom:12px;">—</p>
           <div id="catList"></div>
         </div>
         <div class="card">
@@ -564,6 +595,7 @@
     </main>
 
     <div class="toast" id="toast" role="status"></div>
+    <div class="undo-bar" id="undoBar" role="status"><span id="undoText">Deleted.</span><button type="button" id="undoBtn">Undo</button></div>
 
     <nav class="tabs" aria-label="Budget Control sections">
       <button type="button" data-tab="overview" class="active">
@@ -612,6 +644,9 @@
         entryType: "out"
       };
       var uid = 1;
+      var editingId = null;   // entry being edited, or null for a new entry
+      var lastDeleted = null; // {list, item} kept briefly so a delete can be undone
+      var undoTimer = null;
       function nextId() { return uid++; }
       function saveState() {
         try {
@@ -776,6 +811,13 @@
           : res.length
             ? fmt(resTotal) + " is reserved for what's coming up, so this is what's really yours to spend."
             : "Nothing reserved right now — this is all yours to spend.";
+        // Daily safe-to-spend: safe amount split over the days left in this cycle.
+        var daysLeft = Math.max(1, Math.round((cyc.endD - new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate())) / 86400000) + 1);
+        $("dailyLine").textContent = state.entries.length === 0 && res.length === 0
+          ? ""
+          : safe > 0
+            ? "That's " + fmt(safe / daysLeft) + " a day until " + cyc.endD.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) + " (" + daysLeft + (daysLeft === 1 ? " day" : " days") + " left)."
+            : "Nothing left to spend per day — the reserved amount covers the balance.";
         $("statBalance").textContent = fmt(bal);
         $("statReserved").textContent = fmt(resTotal);
         $("statIn").textContent = fmt(inC);
@@ -823,7 +865,29 @@
         return '<div class="amt mono ' + (type === "in" ? "pos" : "neg") + '">' + sign + esc(fmt(Math.abs(amount))) + "</div>";
       }
 
+      function prevCycleRange() {
+        var c = cycleRange();
+        var prevEnd = new Date(c.startD); prevEnd.setDate(prevEnd.getDate() - 1);
+        var prevStart = new Date(c.startD); prevStart.setMonth(prevStart.getMonth() - 1);
+        function s(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+        return { start: s(prevStart), end: s(prevEnd) };
+      }
       function renderActivity() {
+        // This cycle vs last cycle: one line, no charts.
+        var cyc = cycleRange(), prev = prevCycleRange();
+        var outNow = 0, outPrev = 0;
+        state.entries.forEach(function (e) {
+          if (e.type !== "out") return;
+          if (e.date >= cyc.start && e.date <= cyc.end) outNow += e.amount;
+          else if (e.date >= prev.start && e.date <= prev.end) outPrev += e.amount;
+        });
+        $("trendLine").textContent = (outNow === 0 && outPrev === 0)
+          ? "No spending to compare yet — add an amount and it will show here."
+          : outPrev === 0
+            ? "Spent " + fmt(outNow) + " this cycle. Nothing recorded last cycle."
+            : outNow <= outPrev
+              ? "Spent " + fmt(outNow) + " this cycle, " + fmt(outPrev - outNow) + " less than last cycle (" + fmt(outPrev) + ")."
+              : "Spent " + fmt(outNow) + " this cycle, " + fmt(outNow - outPrev) + " more than last cycle (" + fmt(outPrev) + ").";
         // category totals (spending, this cycle)
         var totals = {};
         state.entries.forEach(function (e) {
@@ -848,6 +912,7 @@
           return '<div class="item"><span class="dot ' + e.type + '"></span><div class="grow"><div class="name">' +
             esc(e.note || e.category) + '</div><div class="meta">' + esc(e.category) + " · " + fmtDate(e.date) +
             '</div></div>' + moneyCell(e.amount, e.type) +
+            '<button type="button" class="btn small ghost" data-edit-entry="' + e.id + '">Edit</button>' +
             '<button type="button" class="btn danger-ghost" data-del-entry="' + e.id + '" aria-label="Delete entry">Delete</button></div>';
         }).join("");
       }
@@ -941,6 +1006,31 @@
         }).join("");
       }
 
+      // ---------- undo ----------
+      function showUndo(list, item, label) {
+        lastDeleted = { list: list, item: item };
+        $("undoText").textContent = label;
+        $("undoBar").classList.add("show");
+        clearTimeout(undoTimer);
+        undoTimer = setTimeout(function () { $("undoBar").classList.remove("show"); lastDeleted = null; }, 6000);
+      }
+      $("undoBtn").addEventListener("click", function () {
+        if (!lastDeleted) return;
+        state[lastDeleted.list].push(lastDeleted.item);
+        var label = lastDeleted.item.name || lastDeleted.item.note || lastDeleted.item.category || "Entry";
+        lastDeleted = null;
+        $("undoBar").classList.remove("show");
+        render();
+        toast(label + " restored.");
+      });
+      function deleteWithUndo(list, id, label) {
+        var item = state[list].find(function (x) { return x.id === id; });
+        if (!item) return;
+        state[list] = state[list].filter(function (x) { return x.id !== id; });
+        render();
+        showUndo(list, item, label + " deleted.");
+      }
+
       // ---------- tabs ----------
       var tabBtns = document.querySelectorAll("nav.tabs button");
       function showTab(name) {
@@ -968,18 +1058,35 @@
       $("segIn").addEventListener("click", function () { setEntryType("in"); });
       $("segOut").addEventListener("click", function () { setEntryType("out"); });
 
+      function clearEdit() {
+        editingId = null;
+        $("editNote").classList.remove("show");
+        $("entrySubmit").textContent = "Add amount";
+        $("eAmount").value = ""; $("eNote").value = "";
+      }
+      $("cancelEdit").addEventListener("click", function () { clearEdit(); showTab("activity"); });
       $("entryForm").addEventListener("submit", function (ev) {
         ev.preventDefault();
         var amt = parseFloat($("eAmount").value);
         if (!(amt > 0)) { toast("Enter an amount above zero."); return; }
-        state.entries.push({
-          id: nextId(), type: state.entryType, amount: Math.round(amt * 100) / 100,
+        var data = {
+          type: state.entryType, amount: Math.round(amt * 100) / 100,
           category: $("eCategory").value, date: $("eDate").value || todayStr(),
           note: $("eNote").value.trim()
-        });
-        $("eAmount").value = ""; $("eNote").value = "";
-        render();
-        toast(state.entryType === "in" ? "Money in added." : "Money out added.");
+        };
+        if (editingId) {
+          var ex = state.entries.find(function (x) { return x.id === editingId; });
+          if (ex) { ex.type = data.type; ex.amount = data.amount; ex.category = data.category; ex.date = data.date; ex.note = data.note; }
+          clearEdit();
+          render();
+          toast("Entry updated.");
+        } else {
+          data.id = nextId();
+          state.entries.push(data);
+          $("eAmount").value = ""; $("eNote").value = "";
+          render();
+          toast(state.entryType === "in" ? "Money in added." : "Money out added.");
+        }
         showTab("activity");
       });
 
@@ -1043,11 +1150,22 @@
       document.addEventListener("click", function (ev) {
         var t = ev.target;
         function attr(name) { return t.getAttribute && t.getAttribute(name); }
-        var delEntry = attr("data-del-entry"), payPay = attr("data-pay-payment"), delPay = attr("data-del-payment");
+        var delEntry = attr("data-del-entry"), editEntry = attr("data-edit-entry"), payPay = attr("data-pay-payment"), delPay = attr("data-del-payment");
         var payPlan = attr("data-pay-plan"), delPlan = attr("data-del-plan"), delSav = attr("data-del-saving");
-        if (delEntry) {
-          state.entries = state.entries.filter(function (e) { return e.id !== +delEntry; });
-          render(); toast("Entry deleted.");
+        if (editEntry) {
+          var en = state.entries.find(function (x) { return x.id === +editEntry; });
+          if (!en) return;
+          editingId = en.id;
+          setEntryType(en.type);
+          $("eAmount").value = en.amount;
+          $("eCategory").value = en.category;
+          $("eDate").value = en.date;
+          $("eNote").value = en.note || "";
+          $("editNote").classList.add("show");
+          $("entrySubmit").textContent = "Save changes";
+          showTab("add");
+        } else if (delEntry) {
+          deleteWithUndo("entries", +delEntry, "Entry");
         } else if (payPay) {
           var p = state.payments.find(function (x) { return x.id === +payPay; });
           if (!p) return;
@@ -1056,8 +1174,8 @@
           else state.payments = state.payments.filter(function (x) { return x.id !== p.id; });
           render(); toast(p.name + " marked as paid.");
         } else if (delPay) {
-          state.payments = state.payments.filter(function (x) { return x.id !== +delPay; });
-          render(); toast("Payment deleted.");
+          var dp = state.payments.find(function (x) { return x.id === +delPay; });
+          deleteWithUndo("payments", +delPay, dp ? dp.name : "Payment");
         } else if (payPlan) {
           var pl = state.plans.find(function (x) { return x.id === +payPlan; });
           if (!pl || pl.made >= pl.total) return;
@@ -1065,11 +1183,10 @@
           pl.made += 1;
           render(); toast(pl.made >= pl.total ? pl.name + " is fully paid off!" : pl.name + " — payment " + pl.made + " of " + pl.total + " done.");
         } else if (delPlan) {
-          state.plans = state.plans.filter(function (x) { return x.id !== +delPlan; });
-          render(); toast("Plan deleted.");
+          var dpl = state.plans.find(function (x) { return x.id === +delPlan; });
+          deleteWithUndo("plans", +delPlan, dpl ? dpl.name : "Plan");
         } else if (delSav) {
-          state.savings = state.savings.filter(function (x) { return x.id !== +delSav; });
-          render(); toast("Savings entry deleted.");
+          deleteWithUndo("savings", +delSav, "Savings entry");
         }
       });
 
@@ -1091,6 +1208,51 @@
       paydaySel.addEventListener("change", function () { state.payday = +paydaySel.value; render(); });
       $("setCurrency").value = state.currency;
       $("setCurrency").addEventListener("change", function () { state.currency = this.value; render(); });
+
+      // ---------- backup: export + import (Overview, "Your data") ----------
+      function downloadBackup() {
+        var data = { app: "budget-control", version: 1, exported: todayStr(),
+          entries: state.entries, payments: state.payments, plans: state.plans,
+          savings: state.savings, goal: state.goal, currency: state.currency, payday: state.payday };
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "budget-control-backup-" + todayStr() + ".json";
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+        toast("Backup downloaded.");
+      }
+      $("exportBtn").addEventListener("click", downloadBackup);
+      $("importBtn").addEventListener("click", function () { $("importFile").click(); });
+      $("importFile").addEventListener("change", function (ev) {
+        var f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var data = JSON.parse(reader.result);
+            if (!data || typeof data !== "object" || !Array.isArray(data.entries) ||
+                !Array.isArray(data.payments) || !Array.isArray(data.plans) || !Array.isArray(data.savings)) throw new Error("bad file");
+            state.entries = data.entries; state.payments = data.payments;
+            state.plans = data.plans; state.savings = data.savings;
+            if (typeof data.goal === "number" && data.goal >= 0) state.goal = data.goal;
+            if (typeof data.currency === "string" && data.currency) state.currency = data.currency;
+            if (typeof data.payday === "number" && data.payday >= 1 && data.payday <= 28) state.payday = data.payday;
+            uid = 1;
+            [state.entries, state.payments, state.plans, state.savings].forEach(function (list) {
+              list.forEach(function (item) { if (item && typeof item.id === "number" && item.id >= uid) uid = item.id + 1; });
+            });
+            if (state.goal > 0) $("gAmount").value = state.goal;
+            $("setCurrency").value = state.currency;
+            var opts = ""; for (var d = 1; d <= 28; d++) opts += '<option value="' + d + '"' + (d === state.payday ? " selected" : "") + ">" + d + "</option>";
+            $("setPayday").innerHTML = opts;
+            clearEdit(); render();
+            toast("Backup restored.");
+          } catch (e) { toast("That file isn't a Budget Control backup — nothing changed."); }
+          ev.target.value = "";
+        };
+        reader.readAsText(f);
+      });
 
       // ---------- install (Add to Home Screen) ----------
       (function setupInstallCard() {
