@@ -57,7 +57,10 @@
         --out: #c23b2e;
         --nav-bg: rgba(255,255,255,.92);
         --shadow: 0 14px 34px rgba(18,33,28,.14), 0 2px 8px rgba(18,33,28,.08);
-        --shadow-press: 0 4px 14px rgba(18,33,28,.10), 0 1px 4px rgba(18,33,28,.06);
+        --shadow-press: 0 2px 8px rgba(18,33,28,.08), 0 1px 3px rgba(18,33,28,.05);
+        --glass-hi: rgba(255,255,255,.55);
+        --glass-sheen: rgba(255,255,255,.14);
+        --glass-line: rgba(255,255,255,.65);
         --hero1: #065c44;
         --hero2: #0b7a5c;
         color-scheme: light;
@@ -264,7 +267,10 @@ html[data-theme="rose"] {
           --out: #f0766a;
           --nav-bg: rgba(16,23,20,.92);
           --shadow: 0 14px 34px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.30);
-          --shadow-press: 0 4px 14px rgba(0,0,0,.30), 0 1px 4px rgba(0,0,0,.20);
+          --shadow-press: 0 2px 8px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.18);
+          --glass-hi: rgba(255,255,255,.14);
+          --glass-sheen: rgba(255,255,255,.06);
+          --glass-line: rgba(255,255,255,.18);
           --hero1: #0d4d38;
           --hero2: #126b4e;
           color-scheme: dark;
@@ -288,7 +294,10 @@ html[data-theme="rose"] {
         --in: #2fbf94;
         --out: #f0766a;
         --shadow: 0 14px 34px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.30);
-        --shadow-press: 0 4px 14px rgba(0,0,0,.30), 0 1px 4px rgba(0,0,0,.20);
+        --shadow-press: 0 2px 8px rgba(0,0,0,.25), 0 1px 3px rgba(0,0,0,.18);
+        --glass-hi: rgba(255,255,255,.14);
+        --glass-sheen: rgba(255,255,255,.06);
+        --glass-line: rgba(255,255,255,.18);
         --hero1: #0d4d38;
         --hero2: #126b4e;
         color-scheme: dark;
@@ -310,7 +319,10 @@ html[data-theme="rose"] {
         --in: #0b7a5c;
         --out: #c23b2e;
         --shadow: 0 14px 34px rgba(18,33,28,.14), 0 2px 8px rgba(18,33,28,.08);
-        --shadow-press: 0 4px 14px rgba(18,33,28,.10), 0 1px 4px rgba(18,33,28,.06);
+        --shadow-press: 0 2px 8px rgba(18,33,28,.08), 0 1px 3px rgba(18,33,28,.05);
+        --glass-hi: rgba(255,255,255,.55);
+        --glass-sheen: rgba(255,255,255,.14);
+        --glass-line: rgba(255,255,255,.65);
         --hero1: #065c44;
         --hero2: #0b7a5c;
         color-scheme: light;
@@ -341,21 +353,44 @@ html[data-theme="rose"] {
       .view.active { display: block; }
 
       .card {
+        position: relative;
+        overflow: hidden;
+        /* Glass: a translucent surface with a light top edge, a soft gloss
+           wash and a faint diagonal sheen over it. The plain background
+           first is the fallback for browsers without color-mix. */
         background: var(--surface);
-        border: 1px solid var(--line);
+        background: color-mix(in srgb, var(--surface) 86%, transparent);
+        -webkit-backdrop-filter: blur(16px) saturate(1.4);
+        backdrop-filter: blur(16px) saturate(1.4);
+        border: 1px solid var(--glass-line);
         border-radius: 18px;
         padding: 16px;
-        box-shadow: var(--shadow);
+        box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow);
         margin-bottom: 14px;
-        /* Soft press: the card sinks gently where touched, like pressing
-           into something soft. Subtle on purpose — no bounce, no snap. */
+        /* Quicker, deeper press: the card sinks clearly where touched,
+           like pressing into something soft. Still no bounce, no snap. */
         -webkit-tap-highlight-color: transparent;
-        transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+        transition: transform .12s ease-out, box-shadow .12s ease-out, filter .12s ease-out;
+      }
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 46%;
+        background: linear-gradient(180deg, var(--glass-hi), rgba(255,255,255,0));
+        pointer-events: none;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(115deg, transparent 32%, var(--glass-sheen) 46%, rgba(255,255,255,.02) 54%, transparent 68%);
+        pointer-events: none;
       }
       .card:active {
-        transform: scale(.985);
-        box-shadow: var(--shadow-press);
-        filter: brightness(.97);
+        transform: scale(.96);
+        box-shadow: inset 0 1px 0 var(--glass-hi), var(--shadow-press);
+        filter: brightness(.93);
       }
       .hero {
         background: linear-gradient(150deg, var(--hero1, var(--accent-strong)), var(--hero2, var(--accent)));
@@ -370,11 +405,11 @@ html[data-theme="rose"] {
       .stat-grid .card { margin-bottom: 0; }
       .stat-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; margin-bottom: 14px; }
       .stat-grid .stat.wide { grid-column: 1 / -1; }
-      .stat.tint-balance { background: var(--tint-balance); }
-      .stat.tint-reserved { background: var(--tint-reserved); }
-      .stat.tint-savings { background: var(--tint-savings); }
-      .stat.tint-in { background: var(--tint-in); }
-      .stat.tint-out { background: var(--tint-out); }
+      .stat.tint-balance { background: var(--tint-balance); background: color-mix(in srgb, var(--tint-balance) 88%, transparent); }
+      .stat.tint-reserved { background: var(--tint-reserved); background: color-mix(in srgb, var(--tint-reserved) 88%, transparent); }
+      .stat.tint-savings { background: var(--tint-savings); background: color-mix(in srgb, var(--tint-savings) 88%, transparent); }
+      .stat.tint-in { background: var(--tint-in); background: color-mix(in srgb, var(--tint-in) 88%, transparent); }
+      .stat.tint-out { background: var(--tint-out); background: color-mix(in srgb, var(--tint-out) 88%, transparent); }
       .stat .label { font-size: .78rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
       .stat .val { font-size: 1.35rem; font-weight: 600; margin-top: 2px; }
       .stat .hint { font-size: .82rem; color: var(--ink-soft); margin-top: 2px; }
@@ -618,6 +653,7 @@ html[data-theme="rose"] {
       @media (prefers-color-scheme: dark) { .steps li::before { color: var(--accent); } }
       @media (prefers-reduced-motion: reduce) {
         * { transition: none !important; }
+        .card:active { transform: none; filter: none; }
       }
     </style>
   </head>
@@ -1065,7 +1101,7 @@ html[data-theme="rose"] {
       // App version. Bump this AND version.json (repo root) together on
       // every release, so the Android app can tell when an update is out.
       // Format: YYYY-MM-DD.N — the release date, then a counter for the day.
-      var APP_VERSION = "2026-12-10.5";
+      var APP_VERSION = "2026-12-10.6";
       var VERSION_URL = "https://mrsuleymanoglu.github.io/Budget-control/version.json";
       var APK_URL = "https://github.com/mrsuleymanoglu/Budget-control/releases/download/latest/budget-app.apk";
 
